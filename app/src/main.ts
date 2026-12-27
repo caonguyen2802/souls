@@ -118,12 +118,14 @@ function statInput(label: string, value: number, onCommit: (v: number) => void):
   return wrap;
 }
 
-function hexFace(imgUrl: string | null, hint: string): HTMLButtonElement {
+function hexFace(imgUrl: string | null, hint: string, label: string): HTMLButtonElement {
   const hex = document.createElement("button");
   hex.type = "button";
   hex.className = "hex";
+  hex.setAttribute("aria-label", label);
   const face = document.createElement("span");
   face.className = "slot-face";
+  face.setAttribute("aria-hidden", "true");
   if (imgUrl) {
     const img = document.createElement("img");
     img.src = imgUrl;
@@ -151,7 +153,12 @@ function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
   const top = document.createElement("div");
   top.className = "slot-top";
 
-  const hex = hexFace(entry ? heroPortraitUrl(entry) : null, "Add hero");
+  const hex = hexFace(
+    entry ? heroPortraitUrl(entry) : null,
+    "Add hero",
+    entry ? `${entry.name}, ${raceLabel(entry.race)} — position ${idx + 1}, tap to change`
+      : `Add hero — position ${idx + 1}`,
+  );
   if (entry) {
     hex.classList.add("filled");
     hex.style.setProperty("--tc", raceColor(entry.race));
@@ -161,6 +168,7 @@ function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
   clear.type = "button";
   clear.className = "slot-clear";
   clear.title = "Remove hero";
+  clear.setAttribute("aria-label", `Remove ${entry ? entry.name : "hero"} — position ${idx + 1}`);
   clear.textContent = "✕";
   clear.style.display = entry ? "" : "none";
   clear.addEventListener("click", (e) => {
@@ -225,7 +233,11 @@ function renderPetSlot(team: 0 | 1): HTMLElement {
   const el = document.createElement("div");
   el.className = "slot pet-slot" + (pet ? " filled" : "");
 
-  const hex = hexFace(pet ? petPortraitUrl(pet) : null, "Add pet");
+  const hex = hexFace(
+    pet ? petPortraitUrl(pet) : null,
+    "Add pet",
+    pet ? `${pet.name}, pet — tap to change` : "Add pet",
+  );
   hex.classList.add("pet-hex");
   if (pet) hex.classList.add("filled");
 
@@ -237,6 +249,7 @@ function renderPetSlot(team: 0 | 1): HTMLElement {
   clear.type = "button";
   clear.className = "slot-clear";
   clear.title = "Remove pet";
+  clear.setAttribute("aria-label", `Remove ${pet ? pet.name : "pet"}`);
   clear.textContent = "✕";
   clear.addEventListener("click", (e) => {
     e.stopPropagation();

@@ -52,11 +52,11 @@
       </aside>
     </main>
     <footer id="note">Pets are display-only (not simulated). Equipment, runes and mastery are not simulated — battles use base stats + real skill scripts.</footer>
-    <div id="picker" class="picker hidden">
+    <div id="picker" class="picker hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
       <div class="picker-box">
         <div class="picker-head">
           <h3 id="picker-title">Select hero</h3>
-          <button id="picker-close" type="button">✕</button>
+          <button id="picker-close" type="button" aria-label="Close">✕</button>
         </div>
         <input id="picker-search" type="search" placeholder="Search hero by name or mst..." autocomplete="off" />
         <div id="picker-tribes" class="chips"></div>

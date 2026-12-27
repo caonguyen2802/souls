@@ -26,6 +26,7 @@ let onPickPet: ((p: PetInfo) => void) | null = null;
 let mode: "hero" | "pet" = "hero";
 let filter: "all" | Race = "all";
 let query = "";
+let lastFocused: HTMLElement | null = null;
 
 // chỉ hero epic match được với catalog chiefchief — NPC/monster + hero thường bị ẩn hẳn
 const PICKABLE = HEROES.filter((h) => catalogByMst.has(h.mst));
@@ -157,6 +158,27 @@ function close(): void {
   overlay.classList.add("hidden");
   onPickHero = null;
   onPickPet = null;
+  const el = lastFocused;
+  lastFocused = null;
+  el?.focus();
+}
+
+// Tab wrap trong modal — không thoát focus ra background
+function trapTab(e: KeyboardEvent): void {
+  if (e.key !== "Tab") return;
+  const focusables = overlay.querySelectorAll<HTMLElement>(
+    'button, input, select, [tabindex]:not([tabindex="-1"])',
+  );
+  if (focusables.length === 0) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    last.focus();
+    e.preventDefault();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    first.focus();
+    e.preventDefault();
+  }
 }
 
 export function openPicker(team: Team, req: PickerRequest): void {
@@ -164,6 +186,7 @@ export function openPicker(team: Team, req: PickerRequest): void {
   filter = "all";
   query = "";
   searchEl.value = "";
+  lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   searchEl.placeholder = req.mode === "hero" ? "Search hero by name or mst..." : "Search pet by name...";
   if (req.mode === "hero") {
     onPickHero = req.cb;
@@ -189,3 +212,4 @@ overlay.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !overlay.classList.contains("hidden")) close();
 });
+overlay.addEventListener("keydown", trapTab);
