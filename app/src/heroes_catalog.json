@@ -1,0 +1,324 @@
+{
+  "50101": {
+    "fan_id": "richelle",
+    "name": "Richelle",
+    "rarity": "epic",
+    "race": "human",
+    "role": "tanker"
+  },
+  "50102": {
+    "fan_id": "milia",
+    "name": "Milia",
+    "rarity": "epic",
+    "race": "human",
+    "role": "dealer"
+  },
+  "50103": {
+    "fan_id": "odelia",
+    "name": "Odelia",
+    "rarity": "epic",
+    "race": "human",
+    "role": "healer"
+  },
+  "50104": {
+    "fan_id": "calix",
+    "name": "Calix",
+    "rarity": "epic",
+    "race": "human",
+    "role": "supporter"
+  },
+  "50105": {
+    "fan_id": "ken",
+    "name": "Ken",
+    "rarity": "epic",
+    "race": "human",
+    "role": "dealer"
+  },
+  "50106": {
+    "fan_id": "idina",
+    "name": "Idina",
+    "rarity": "epic",
+    "race": "human",
+    "role": "supporter"
+  },
+  "50107": {
+    "fan_id": "olga",
+    "name": "Olga",
+    "rarity": "epic",
+    "race": "human",
+    "role": "supporter"
+  },
+  "50108": {
+    "fan_id": "rakan",
+    "name": "Rakan",
+    "rarity": "epic",
+    "race": "human",
+    "role": "tanker"
+  },
+  "50109": {
+    "fan_id": "adora",
+    "name": "Adora",
+    "rarity": "epic",
+    "race": "human",
+    "role": "supporter"
+  },
+  "50201": {
+    "fan_id": "lagou",
+    "name": "Lagou",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "tanker"
+  },
+  "50202": {
+    "fan_id": "telfer",
+    "name": "Telfer",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "dealer"
+  },
+  "50203": {
+    "fan_id": "naru",
+    "name": "Naru",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "healer"
+  },
+  "50204": {
+    "fan_id": "sol",
+    "name": "Sol",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "dealer"
+  },
+  "50205": {
+    "fan_id": "paru",
+    "name": "Paru",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "supporter"
+  },
+  "50206": {
+    "fan_id": "kaion",
+    "name": "Kaion",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "dealer"
+  },
+  "50207": {
+    "fan_id": "aruru",
+    "name": "Aruru",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "healer"
+  },
+  "50208": {
+    "fan_id": "dolucos",
+    "name": "Dolucos",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "dealer"
+  },
+  "50209": {
+    "fan_id": "jack",
+    "name": "Jack",
+    "rarity": "epic",
+    "race": "horde",
+    "role": "dealer"
+  },
+  "50301": {
+    "fan_id": "abala",
+    "name": "Abala",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "tanker"
+  },
+  "50302": {
+    "fan_id": "fiona",
+    "name": "Fiona",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "healer"
+  },
+  "50303": {
+    "fan_id": "lulu",
+    "name": "LuLu",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "supporter"
+  },
+  "50304": {
+    "fan_id": "aolmond",
+    "name": "Aolmond",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "healer"
+  },
+  "50305": {
+    "fan_id": "galan",
+    "name": "Galan",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "supporter"
+  },
+  "50306": {
+    "fan_id": "tania",
+    "name": "Tania",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "dealer"
+  },
+  "50307": {
+    "fan_id": "sander",
+    "name": "Sander",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "dealer"
+  },
+  "50308": {
+    "fan_id": "babu",
+    "name": "Babu",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "tanker"
+  },
+  "50309": {
+    "fan_id": "coco",
+    "name": "CoCo",
+    "rarity": "epic",
+    "race": "elf",
+    "role": "supporter"
+  },
+  "50401": {
+    "fan_id": "harfa",
+    "name": "Harfa",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "tanker"
+  },
+  "50402": {
+    "fan_id": "void",
+    "name": "Void",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "healer"
+  },
+  "50403": {
+    "fan_id": "amanda",
+    "name": "Amanda",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "dealer"
+  },
+  "50404": {
+    "fan_id": "zenon",
+    "name": "Zenon",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "supporter"
+  },
+  "50405": {
+    "fan_id": "carmen",
+    "name": "Carmen",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "dealer"
+  },
+  "50406": {
+    "fan_id": "dextor",
+    "name": "Dextor",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "supporter"
+  },
+  "50407": {
+    "fan_id": "ash",
+    "name": "Ash",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "supporter"
+  },
+  "50408": {
+    "fan_id": "fleta",
+    "name": "Fleta",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "dealer"
+  },
+  "50409": {
+    "fan_id": "ripper",
+    "name": "Ripper",
+    "rarity": "epic",
+    "race": "undead",
+    "role": "dealer"
+  },
+  "50501": {
+    "fan_id": "taros",
+    "name": "Taros",
+    "rarity": "epic",
+    "race": "light",
+    "role": "tanker"
+  },
+  "50502": {
+    "fan_id": "solina",
+    "name": "Solina",
+    "rarity": "epic",
+    "race": "light",
+    "role": "healer"
+  },
+  "50503": {
+    "fan_id": "nuel",
+    "name": "Nuel",
+    "rarity": "epic",
+    "race": "light",
+    "role": "supporter"
+  },
+  "50504": {
+    "fan_id": "ulion",
+    "name": "Ulion",
+    "rarity": "epic",
+    "race": "light",
+    "role": "dealer"
+  },
+  "50505": {
+    "fan_id": "lena",
+    "name": "Lena",
+    "rarity": "epic",
+    "race": "light",
+    "role": "supporter"
+  },
+  "50601": {
+    "fan_id": "zagrako",
+    "name": "Zagrako",
+    "rarity": "epic",
+    "race": "darkness",
+    "role": "tanker"
+  },
+  "50602": {
+    "fan_id": "bahzam",
+    "name": "Bahzam",
+    "rarity": "epic",
+    "race": "darkness",
+    "role": "dealer"
+  },
+  "50603": {
+    "fan_id": "lilith",
+    "name": "Lilith",
+    "rarity": "epic",
+    "race": "darkness",
+    "role": "dealer"
+  },
+  "50604": {
+    "fan_id": "benzel",
+    "name": "Benzel",
+    "rarity": "epic",
+    "race": "darkness",
+    "role": "dealer"
+  },
+  "50605": {
+    "fan_id": "zeke",
+    "name": "Zeke",
+    "rarity": "epic",
+    "race": "darkness",
+    "role": "tanker"
+  }
+}

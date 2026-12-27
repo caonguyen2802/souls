@@ -1,14 +1,34 @@
-// picker.ts — modal chọn hero: search theo tên/mst, filter tribe theo legend 6 hệ, sort theo mst.
+// picker.ts — modal chọn hero (chỉ hero epic trong catalog chiefchief, filter 6 race
+// theo catalog + search) hoặc pet (15 pets chiefchief). Tất cả label tiếng Anh.
 
-import { HEROES, tribeColor, tribeLabel, type HeroInfo } from "./data";
+import {
+  HEROES,
+  PETS,
+  catalogByMst,
+  heroPortraitUrl,
+  petPortraitUrl,
+  raceColor,
+  raceLabel,
+  RACES,
+  type HeroInfo,
+  type PetInfo,
+  type Race,
+} from "./data";
 
-type Filter = "all" | "other" | string;
+type Team = 0 | 1;
 
-let onPick: ((h: HeroInfo) => void) | null = null;
-let activeTeam: 0 | 1 = 0;
-let activeIdx = 0;
-let filter: Filter = "all";
+export type PickerRequest =
+  | { mode: "hero"; idx: number; cb: (h: HeroInfo) => void }
+  | { mode: "pet"; cb: (p: PetInfo) => void };
+
+let onPickHero: ((h: HeroInfo) => void) | null = null;
+let onPickPet: ((p: PetInfo) => void) | null = null;
+let mode: "hero" | "pet" = "hero";
+let filter: "all" | Race = "all";
 let query = "";
+
+// chỉ hero epic match được với catalog chiefchief — NPC/monster + hero thường bị ẩn hẳn
+const PICKABLE = HEROES.filter((h) => catalogByMst.has(h.mst));
 
 const overlay = document.getElementById("picker") as HTMLDivElement;
 const titleEl = document.getElementById("picker-title") as HTMLHeadingElement;
@@ -16,7 +36,7 @@ const searchEl = document.getElementById("picker-search") as HTMLInputElement;
 const chipsEl = document.getElementById("picker-tribes") as HTMLDivElement;
 const listEl = document.getElementById("picker-list") as HTMLDivElement;
 
-function chip(label: string, value: Filter, color?: string): HTMLButtonElement {
+function chip(label: string, value: "all" | Race, color?: string): HTMLButtonElement {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "chip";
@@ -33,45 +53,93 @@ function chip(label: string, value: Filter, color?: string): HTMLButtonElement {
 
 function renderChips(): void {
   chipsEl.replaceChildren();
-  chipsEl.append(chip("Tất cả", "all"));
-  for (const d of ["1", "10", "100", "1000", "10000", "100000"] as const) {
-    chipsEl.append(chip(tribeLabel(d), d, tribeColor(d)));
+  if (mode === "pet") return;
+  chipsEl.append(chip("All", "all"));
+  for (const r of RACES) {
+    chipsEl.append(chip(raceLabel(r), r, raceColor(r)));
   }
-  chipsEl.append(chip("Khác", "other"));
   for (const c of Array.from(chipsEl.children)) {
     if ((c as HTMLElement).dataset.value === String(filter)) c.classList.add("active");
   }
 }
 
-function matches(h: HeroInfo): boolean {
-  if (filter === "other" && h.csvDigit !== "") return false;
-  if (filter !== "all" && filter !== "other" && h.csvDigit !== filter) return false;
+function heroMatches(h: HeroInfo): boolean {
+  const entry = catalogByMst.get(h.mst)!;
+  if (filter !== "all" && entry.race !== filter) return false;
   if (!query) return true;
   const q = query.toLowerCase();
   return h.name.toLowerCase().includes(q) || String(h.mst).includes(q);
 }
 
+function petMatches(p: PetInfo): boolean {
+  if (!query) return true;
+  return p.name.toLowerCase().includes(query.toLowerCase());
+}
+
+function hexThumb(url: string): HTMLElement {
+  const t = document.createElement("span");
+  t.className = "pick-thumb";
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "";
+  img.loading = "lazy";
+  img.draggable = false;
+  t.append(img);
+  return t;
+}
+
 function renderList(): void {
   listEl.replaceChildren();
-  const rows = HEROES.filter(matches);
+  if (mode === "pet") {
+    const rows = PETS.filter(petMatches);
+    for (const p of rows) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "pick-row";
+      row.append(hexThumb(petPortraitUrl(p)));
+      const name = document.createElement("span");
+      name.className = "pick-name";
+      name.textContent = p.name;
+      const note = document.createElement("span");
+      note.className = "pick-note";
+      note.textContent = "not in sim";
+      row.append(name, note);
+      row.addEventListener("click", () => {
+        const cb = onPickPet;
+        close();
+        cb?.(p);
+      });
+      listEl.append(row);
+    }
+    if (rows.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "pick-empty";
+      empty.textContent = "No pets match.";
+      listEl.append(empty);
+    }
+    return;
+  }
+
+  const rows = PICKABLE.filter(heroMatches);
   for (const h of rows) {
+    const entry = catalogByMst.get(h.mst)!;
     const row = document.createElement("button");
     row.type = "button";
     row.className = "pick-row";
+    row.append(hexThumb(heroPortraitUrl(entry)));
     const name = document.createElement("span");
     name.className = "pick-name";
-    name.textContent = h.npc ? `${h.mst} (NPC/monster)` : h.name;
+    name.textContent = h.name;
     const badge = document.createElement("span");
-    badge.className = "pick-tribe";
-    const display = h.tribeFan || h.tribe || "—";
-    badge.textContent = display;
-    badge.style.setProperty("--tc", tribeColor(h.csvDigit));
+    badge.className = "pick-race";
+    badge.textContent = raceLabel(entry.race);
+    badge.style.setProperty("--tc", raceColor(entry.race));
     const mst = document.createElement("span");
     mst.className = "pick-mst";
     mst.textContent = String(h.mst);
     row.append(name, badge, mst);
     row.addEventListener("click", () => {
-      const cb = onPick;
+      const cb = onPickHero;
       close();
       cb?.(h);
     });
@@ -80,24 +148,30 @@ function renderList(): void {
   if (rows.length === 0) {
     const empty = document.createElement("p");
     empty.className = "pick-empty";
-    empty.textContent = "Không có hero khớp.";
+    empty.textContent = "No heroes match.";
     listEl.append(empty);
   }
 }
 
 function close(): void {
   overlay.classList.add("hidden");
-  onPick = null;
+  onPickHero = null;
+  onPickPet = null;
 }
 
-export function openPicker(team: 0 | 1, idx: number, cb: (h: HeroInfo) => void): void {
-  onPick = cb;
-  activeTeam = team;
-  activeIdx = idx;
+export function openPicker(team: Team, req: PickerRequest): void {
+  mode = req.mode;
   filter = "all";
   query = "";
   searchEl.value = "";
-  titleEl.textContent = `Chọn hero — Đội ${team === 0 ? "A" : "B"} · ô ${idx + 1}`;
+  searchEl.placeholder = req.mode === "hero" ? "Search hero by name or mst..." : "Search pet by name...";
+  if (req.mode === "hero") {
+    onPickHero = req.cb;
+    titleEl.textContent = `Select hero — ${team === 0 ? "Ally" : "Enemy"} · Slot ${req.idx + 1}`;
+  } else {
+    onPickPet = req.cb;
+    titleEl.textContent = `Select pet — ${team === 0 ? "Ally" : "Enemy"}`;
+  }
   renderChips();
   renderList();
   overlay.classList.remove("hidden");

@@ -147,3 +147,12 @@ export interface BattleLogEntry {
   healed?: number;
   note?: string;
 }
+
+// 1 đòn hit ra ngoài cho golden calibration (SimInput.onHit)
+export interface HitEvent {
+  actor: number; // mst
+  target: number; // mst
+  damage: number;
+  crit: boolean;
+  kind: "normal" | "active" | "effect";
+}

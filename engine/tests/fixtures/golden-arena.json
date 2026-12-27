@@ -1,0 +1,294 @@
+{
+ "meta": {
+  "source": "/tmp/sd_full.log burst Dec 26 03:13:00-03:14:59 (SoulsDamageV3.4)",
+  "battle_ids": [
+   "battleLog_7459463741",
+   "battleLog_7459464486"
+  ],
+  "battles": 121,
+  "excluded_compB": 2,
+  "powA": 1199301860,
+  "powE": 1186862801,
+  "res": [
+   1
+  ],
+  "round_mean": 13.454545454545455,
+  "round_min": 8,
+  "round_max": 15,
+  "total_t1_mean": 3244560374144.2646,
+  "total_t1_min": 463840738240,
+  "total_t1_max": 20544683138208,
+  "stats_source": "P lines (probe cuoi tran) — mhp/atk/def/cp/cd/pen/prec/ar; khong co speed, khong co mst (idx=0 offset stale)",
+  "dmg_source": "D lines (result dict — dung bang total; bad_total=0/123)",
+  "identity_note": "mst/tribe/skill script KHONG co trong log (idx=0, BL base64 encrypted, AH/SK null) — engine chay stats-only fallback path, mst gia 9001+/9200",
+  "enemy_note": "enemy pos 7 la shell hien thi cua mode farm (recv ~3.2e12 >> mhp 4e3, tran dai 8-15 round) — HP that cua target hieu la vo han; fixture anvil_max_hp mo phong co che nay",
+  "anvil_max_hp": 25812545454.545456,
+  "anvil_formula": "anvil_max_hp = engine_output_per_round x round_mean — mo phong target hoi sinh cua mode farm (recv 3.2e12 >> mhp 4e3); KHONG phai stats tran that"
+ },
+ "units": [
+  {
+   "side": "ally",
+   "pos": 1,
+   "mhp": 346810843,
+   "atk": 229732269,
+   "def": 35519937,
+   "cp": 0.5,
+   "cd": 1.02,
+   "pen": 0.44,
+   "prec": 0.42,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 27655463432.46281,
+    "std": 11138371333.491531,
+    "min": 11145598592,
+    "max": 78255098176
+   },
+   "recv": {
+    "n": 121,
+    "mean": 430584291.57024795,
+    "std": 39306788.233400926,
+    "min": 0,
+    "max": 434172494
+   },
+   "heal": {
+    "n": 121,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "side": "ally",
+   "pos": 2,
+   "mhp": 267835762,
+   "atk": 62609116,
+   "def": 36936325,
+   "cp": 0.25,
+   "cd": 0.59,
+   "pen": 0.25,
+   "prec": 0.29,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 22840111542.61157,
+    "std": 29606240927.265488,
+    "min": 962126320,
+    "max": 210274888416
+   },
+   "recv": {
+    "n": 121,
+    "mean": 596285877.4876033,
+    "std": 244688742.53750548,
+    "min": 337763042,
+    "max": 1426827705
+   },
+   "heal": {
+    "n": 121,
+    "mean": 150138124.4876033,
+    "std": 131932683.1947367,
+    "min": 2459452,
+    "max": 527648632
+   }
+  },
+  {
+   "side": "ally",
+   "pos": 3,
+   "mhp": 450687071,
+   "atk": 166253095,
+   "def": 31660708,
+   "cp": 0.96,
+   "cd": 1.01,
+   "pen": 1.02,
+   "prec": 0.64,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 1323518107351.0083,
+    "std": 1000547895848.6785,
+    "min": 276083883008,
+    "max": 6733507814912
+   },
+   "recv": {
+    "n": 121,
+    "mean": 1039834518.7520661,
+    "std": 217714630.3351744,
+    "min": 0,
+    "max": 1128430285
+   },
+   "heal": {
+    "n": 121,
+    "mean": 550226336.8264463,
+    "std": 87732599.56950623,
+    "min": 0,
+    "max": 564215142
+   }
+  },
+  {
+   "side": "ally",
+   "pos": 5,
+   "mhp": 405059306,
+   "atk": 150144718,
+   "def": 46679683,
+   "cp": 0.5,
+   "cd": 0.89,
+   "pen": 0.42,
+   "prec": 0.59,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 3263890051.8347106,
+    "std": 1454160434.2572234,
+    "min": 119547888,
+    "max": 7109769696
+   },
+   "recv": {
+    "n": 121,
+    "mean": 494521170.8595041,
+    "std": 78850511.06767535,
+    "min": 0,
+    "max": 507093743
+   },
+   "heal": {
+    "n": 121,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "side": "ally",
+   "pos": 7,
+   "mhp": 425574969,
+   "atk": 137563377,
+   "def": 32213038,
+   "cp": 1.07,
+   "cd": 1.21,
+   "pen": 0.92,
+   "prec": 0.56,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 1819833862456.0662,
+    "std": 1647657719365.9607,
+    "min": 117325156864,
+    "max": 13347982093824
+   },
+   "recv": {
+    "n": 121,
+    "mean": 575740982.355372,
+    "std": 137052358.85128978,
+    "min": 0,
+    "max": 812362430
+   },
+   "heal": {
+    "n": 121,
+    "mean": 75425624.0661157,
+    "std": 86488653.40646963,
+    "min": 0,
+    "max": 279585128
+   }
+  },
+  {
+   "side": "ally",
+   "pos": 1001,
+   "mhp": 100,
+   "atk": 0,
+   "def": 0,
+   "cp": 0.0,
+   "cd": 0.0,
+   "pen": 0.0,
+   "prec": 0.0,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 47448939310.28099,
+    "std": 34336291429.229248,
+    "min": 14316785600,
+    "max": 225827191552
+   },
+   "recv": {
+    "n": 121,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "heal": {
+    "n": 121,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "side": "enemy",
+   "pos": 7,
+   "mhp": 4000,
+   "atk": 3269,
+   "def": 1099,
+   "cp": 0.1,
+   "cd": 0.5,
+   "pen": 0.0,
+   "prec": 0.0,
+   "ar": 0.0,
+   "send": {
+    "n": 121,
+    "mean": 3136966841.0247936,
+    "std": 410917748.4924004,
+    "min": 788043424,
+    "max": 3888004928
+   },
+   "recv": {
+    "n": 121,
+    "mean": 3244560374144.2646,
+    "std": 2624100020856.39,
+    "min": 463840738240,
+    "max": 20544683138208
+   },
+   "heal": {
+    "n": 121,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   }
+  },
+  {
+   "side": "enemy",
+   "pos": 1001,
+   "mhp": 100,
+   "atk": 0,
+   "def": 0,
+   "cp": 0.0,
+   "cd": 0.0,
+   "pen": 0.0,
+   "prec": 0.0,
+   "ar": 0.0,
+   "send": {
+    "n": 0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "recv": {
+    "n": 0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "heal": {
+    "n": 0,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // Khung theo flow BattleLogic (battle-logic.md §2-3). Skill scripts thật (InfoHero.ListNewSkill
 // dump) sẽ cắm vào qua Unit.skills khi có — hiện dùng profile fan data như v4 fallback.
 
-import { Unit, BattleResult, BattleLogEntry } from "./types";
+import { Unit, BattleResult, BattleLogEntry, HitEvent } from "./types";
 import { playTurn, TurnContext, TurnHandlers, pickTargetFront, applyDot } from "./turn";
 import { getDamage2 } from "./damage";
 import { petEnergyOnAttack, petEnergyOnHit, petEnergyConsume } from "./pet";
@@ -17,6 +17,8 @@ export interface SimInput {
   team0: Unit[]; // team hành động trước khi hòa hệ thống? game quyết theo ResortingList
   team1: Unit[];
   seed: number;
+  // golden calibration: mỗi đòn hit (mọi đường damage) bắn ra ngoài
+  onHit?: (e: HitEvent) => void;
 }
 
 // RNG xorshift deterministic per match seed
@@ -51,10 +53,11 @@ export function simulateMatch(input: SimInput): BattleResult {
   const rng = makeRng(input.seed);
   const log: BattleLogEntry[] = [];
   let winner = -1;
+  let endRound = ROUND_MAX;
 
   for (let round = 1; round <= ROUND_MAX; round++) {
     const ctx: TurnContext = { round, turn: 0, log, rng };
-    const skillCtx: SkillCtx = { round, turn: 0, rng, log, teams: [t0, t1] };
+    const skillCtx: SkillCtx = { round, turn: 0, rng, log, teams: [t0, t1], onHit: input.onHit };
     const prevAlive = new Set([...t0, ...t1].filter((u) => u.hp > 0));
     roundStartPhase(t0, t1, skillCtx);
     const h: TurnHandlers = {
@@ -82,6 +85,7 @@ export function simulateMatch(input: SimInput): BattleResult {
         if (target.isPet) petEnergyOnHit(target);
         gainAnger(actor, target);
         log.push({ round, turn: 0, actor: actor.mst.toString(), kind: "normal", target: target.mst.toString(), damage, note: crit ? "crit" : undefined });
+        input.onHit?.({ actor: actor.mst, target: target.mst, damage, crit, kind: "normal" });
         return damage;
       },
       executeSkill: (actor) => {
@@ -98,10 +102,11 @@ export function simulateMatch(input: SimInput): BattleResult {
         if (!t) return;
         const ext = actor as Unit & { activeMul?: number; dotMul?: number; dotTurns?: number };
         const mul = ext.activeMul ?? 1.4; // median fan data
-        const { damage } = getDamage2(actor, t, null, mul, true, { rng, round, log: [] });
+        const { damage, crit } = getDamage2(actor, t, null, mul, true, { rng, round, log: [] });
         t.hp = Math.max(0, t.hp - damage);
         if (t.hp <= 0) noteDeath(t, round);
         log.push({ round, turn: 0, actor: actor.mst.toString(), kind: "active", target: t.mst.toString(), damage });
+        input.onHit?.({ actor: actor.mst, target: t.mst, damage, crit, kind: "active" });
         if (ext.dotMul && ext.dotMul > 0) applyDot(t, ext.dotMul * actor.atk, ext.dotTurns ?? 3);
         if (actor.isPet) petEnergyConsume(actor);
         else actor.currentAnger = 0; // AngerUse
@@ -112,11 +117,11 @@ export function simulateMatch(input: SimInput): BattleResult {
     endRoundPhase(t0, t1, skillCtx, prevAlive);
 
     const r = roundCheck(t0, t1, round);
-    if (r >= 0) { winner = r; break; }
+    if (r >= 0) { winner = r; endRound = round; break; }
   }
 
   if (winner < 0) winner = 0;
-  return { win: winner === 1, rounds: ROUND_MAX, log };
+  return { win: winner === 1, rounds: endRound, log };
 }
 
 function petWants(u: Unit): boolean {

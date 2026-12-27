@@ -1,11 +1,20 @@
-// main.ts — 2 panel đội 5 slot hex + sim Monte Carlo qua engine (winRate).
-// Unit dựng đúng pattern heroFromData (engine.test.ts): tribe = character_attr,
-// skillLevel = level input (engine tự resolve script qua getHeroScript).
+// main.ts — formation chiefchief: mỗi team 3 hàng [3,2,3] = 8 hero slot + 1 pet slot
+// ở hàng giữa. Ally top→bottom [0,1,2]/[3,4]+pet/[5,6,7], enemy đảo ngược.
+// Sim Monte Carlo qua engine (winRate); Unit dựng đúng pattern heroFromData (engine.test.ts).
 
 import { Unit } from "../../engine/types";
 import { winRate } from "../../engine/sim";
 import { getHeroScript } from "../../engine/skills";
-import { heroByMst, tribeColor, type HeroInfo } from "./data";
+import {
+  catalogByMst,
+  heroByMst,
+  heroPortraitUrl,
+  petPortraitUrl,
+  raceColor,
+  raceLabel,
+  type HeroInfo,
+  type PetInfo,
+} from "./data";
 import { openPicker } from "./picker";
 import "./style.css";
 
@@ -22,18 +31,30 @@ function emptySlot(): SlotState {
   return { mst: null, level: 1, atk: 0, def: 0, hp: 0, spd: 0 };
 }
 
-const slots: [SlotState[], SlotState[]] = [
-  Array.from({ length: 5 }, emptySlot),
-  Array.from({ length: 5 }, emptySlot),
+// 8 hero slot/team — engine Unit.pos = slotIdx + 1 (1..8). Engine decode pos≤3 = front,
+// nên với 8 slot full, front row (pos 1-3) là hàng đầu của ally và hàng cuối của enemy.
+const ALLY_ROWS = [
+  [0, 1, 2],
+  [3, 4],
+  [5, 6, 7],
 ];
+const ENEMY_ROWS = [...ALLY_ROWS].reverse();
 
-// hàng trên = pos 4,5 (back), hàng dưới = pos 1,2,3 (front) — decode pos≤3 front
-const ROW_TOP = [3, 4];
-const ROW_BOTTOM = [0, 1, 2];
+const HERO_SLOTS = 8;
 
-const panels: [HTMLElement, HTMLElement] = [
+const slots: [SlotState[], SlotState[]] = [
+  Array.from({ length: HERO_SLOTS }, emptySlot),
+  Array.from({ length: HERO_SLOTS }, emptySlot),
+];
+const pets: [PetInfo | null, PetInfo | null] = [null, null];
+
+const grids: [HTMLElement, HTMLElement] = [
   document.getElementById("slots-a") as HTMLElement,
   document.getElementById("slots-b") as HTMLElement,
+];
+const counts: [HTMLElement, HTMLElement] = [
+  document.getElementById("count-a") as HTMLElement,
+  document.getElementById("count-b") as HTMLElement,
 ];
 const simBtn = document.getElementById("sim-btn") as HTMLButtonElement;
 const simCount = document.getElementById("sim-count") as HTMLSelectElement;
@@ -97,57 +118,90 @@ function statInput(label: string, value: number, onCommit: (v: number) => void):
   return wrap;
 }
 
-function renderSlot(team: 0 | 1, idx: number): HTMLElement {
+function hexFace(imgUrl: string | null, hint: string): HTMLButtonElement {
+  const hex = document.createElement("button");
+  hex.type = "button";
+  hex.className = "hex";
+  const face = document.createElement("span");
+  face.className = "slot-face";
+  if (imgUrl) {
+    const img = document.createElement("img");
+    img.src = imgUrl;
+    img.alt = "";
+    img.draggable = false;
+    face.append(img);
+  } else {
+    hex.classList.add("empty");
+    const hintEl = document.createElement("span");
+    hintEl.className = "slot-hint";
+    hintEl.textContent = hint;
+    face.append(hintEl);
+  }
+  hex.append(face);
+  return hex;
+}
+
+function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
   const s = slots[team][idx];
   const el = document.createElement("div");
   el.className = "slot" + (s.mst != null ? " filled" : "");
+  const entry = s.mst != null ? catalogByMst.get(s.mst) : undefined;
+  const h = s.mst != null ? heroByMst.get(s.mst) : undefined;
 
-  if (s.mst == null) {
-    el.classList.add("empty");
-    const hex = document.createElement("button");
-    hex.type = "button";
-    hex.className = "hex";
-    hex.style.setProperty("--tc", "var(--line)");
-    const hexIn = document.createElement("span");
-    hexIn.className = "hex-in";
-    hexIn.innerHTML = "<span class='hex-plus'>+</span>";
-    hex.append(hexIn);
+  const top = document.createElement("div");
+  top.className = "slot-top";
+
+  const hex = hexFace(entry ? heroPortraitUrl(entry) : null, "Add hero");
+  if (entry) {
+    hex.classList.add("filled");
+    hex.style.setProperty("--tc", raceColor(entry.race));
+  }
+
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "slot-clear";
+  clear.title = "Remove hero";
+  clear.textContent = "✕";
+  clear.style.display = entry ? "" : "none";
+  clear.addEventListener("click", (e) => {
+    e.stopPropagation();
+    slots[team][idx] = emptySlot();
+    renderAll();
+  });
+
+  top.append(hex, clear);
+
+  const posTag = document.createElement("span");
+  posTag.className = "pos-tag";
+  posTag.textContent = `pos ${idx + 1}`;
+
+  if (!entry || !h) {
     hex.addEventListener("click", () => {
-      openPicker(team, idx, (h) => assignHero(team, idx, h));
+      openPicker(team, { mode: "hero", idx, cb: (hero) => assignHero(team, idx, hero) });
     });
-    const posTag = document.createElement("span");
-    posTag.className = "pos-tag";
-    posTag.textContent = `pos ${idx + 1}`;
-    el.append(hex, posTag);
+    el.append(top, posTag);
     return el;
   }
 
-  const h = heroByMst.get(s.mst)!;
   const hasScript = getHeroScript(h.mst, 1) !== null;
-  const tc = tribeColor(h.csvDigit);
-
-  const hex = document.createElement("div");
-  hex.className = "hex";
-  hex.style.setProperty("--tc", tc);
-  const hexIn = document.createElement("span");
-  hexIn.className = "hex-in";
-  hexIn.textContent = h.name.slice(0, 3).toUpperCase();
-  hex.append(hexIn);
+  hex.addEventListener("click", () => {
+    openPicker(team, { mode: "hero", idx, cb: (nh) => assignHero(team, idx, nh) });
+  });
 
   const meta = document.createElement("div");
   meta.className = "slot-meta";
   const name = document.createElement("span");
   name.className = "hero-name";
-  name.textContent = h.npc ? `#${h.mst} (NPC/monster)` : h.name;
+  name.textContent = entry.name;
   const badge = document.createElement("span");
-  badge.className = "tribe-badge";
-  badge.textContent = h.tribeFan || h.tribe || "—";
-  badge.style.setProperty("--tc", tc);
+  badge.className = "race-badge";
+  badge.textContent = raceLabel(entry.race);
+  badge.style.setProperty("--tc", raceColor(entry.race));
   meta.append(name, badge);
   if (!hasScript) {
     const fb = document.createElement("span");
     fb.className = "fallback-badge";
-    fb.title = "Không có skill script — engine dùng fallback fan-data";
+    fb.title = "No skill script — engine uses fan-data fallback";
     fb.textContent = "fallback";
     meta.append(fb);
   }
@@ -162,38 +216,76 @@ function renderSlot(team: 0 | 1, idx: number): HTMLElement {
     statInput("SPD", s.spd, (v) => { s.spd = v; }),
   );
 
-  const clear = document.createElement("button");
-  clear.type = "button";
-  clear.className = "slot-clear";
-  clear.title = "Xóa ô";
-  clear.textContent = "✕";
-  clear.addEventListener("click", () => {
-    slots[team][idx] = emptySlot();
-    renderAll();
-  });
-
-  el.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest(".slot-clear, input")) return;
-    openPicker(team, idx, (nh) => assignHero(team, idx, nh));
-  });
-
-  el.append(hex, meta, stats, clear);
+  el.append(top, meta, stats);
   return el;
 }
 
-function renderRow(team: 0 | 1, host: HTMLElement, idxs: number[]): void {
-  const row = document.createElement("div");
-  row.className = "slot-row";
-  for (const i of idxs) row.append(renderSlot(team, i));
-  host.append(row);
+function renderPetSlot(team: 0 | 1): HTMLElement {
+  const pet = pets[team];
+  const el = document.createElement("div");
+  el.className = "slot pet-slot" + (pet ? " filled" : "");
+
+  const hex = hexFace(pet ? petPortraitUrl(pet) : null, "Add pet");
+  hex.classList.add("pet-hex");
+  if (pet) hex.classList.add("filled");
+
+  hex.addEventListener("click", () => {
+    openPicker(team, { mode: "pet", cb: (p) => { pets[team] = p; renderAll(); } });
+  });
+
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "slot-clear";
+  clear.title = "Remove pet";
+  clear.textContent = "✕";
+  clear.addEventListener("click", (e) => {
+    e.stopPropagation();
+    pets[team] = null;
+    renderAll();
+  });
+  clear.style.display = pet ? "" : "none";
+
+  const top = document.createElement("div");
+  top.className = "slot-top";
+  top.append(hex, clear);
+
+  const meta = document.createElement("div");
+  meta.className = "slot-meta";
+  if (pet) {
+    const name = document.createElement("span");
+    name.className = "hero-name";
+    name.textContent = pet.name;
+    const badge = document.createElement("span");
+    badge.className = "not-sim-badge";
+    badge.title = "Engine does not simulate pets yet";
+    badge.textContent = "not in sim";
+    meta.append(name, badge);
+  }
+
+  el.append(top, meta);
+  return el;
+}
+
+function renderFormation(team: 0 | 1): void {
+  const host = grids[team];
+  host.replaceChildren();
+  const rows = team === 0 ? ALLY_ROWS : ENEMY_ROWS;
+  rows.forEach((idxs, r) => {
+    const row = document.createElement("div");
+    row.className = "formation-row";
+    const petFirst = team === 1;
+    if (r === 1 && petFirst) row.append(renderPetSlot(team));
+    for (const i of idxs) row.append(renderHeroSlot(team, i));
+    if (r === 1 && !petFirst) row.append(renderPetSlot(team));
+    host.append(row);
+  });
+  const filled = slots[team].filter((s) => s.mst != null).length;
+  counts[team].textContent = `${filled}/${HERO_SLOTS} heroes · ${pets[team] ? "1" : "0"}/1 pet`;
 }
 
 function renderAll(): void {
-  for (const team of [0, 1] as const) {
-    panels[team].replaceChildren();
-    renderRow(team, panels[team], ROW_TOP);
-    renderRow(team, panels[team], ROW_BOTTOM);
-  }
+  renderFormation(0);
+  renderFormation(1);
 }
 
 function assignHero(team: 0 | 1, idx: number, h: HeroInfo): void {
@@ -224,7 +316,7 @@ function renderResult(wr: number, wins: number, n: number): void {
   big.textContent = `${pct}%`;
   const label = document.createElement("div");
   label.className = "wr-label";
-  label.textContent = "tỉ lệ thắng Đội A";
+  label.textContent = "Win chance — Ally";
   const bar = document.createElement("div");
   bar.className = "wr-bar";
   const a = document.createElement("div");
@@ -236,7 +328,7 @@ function renderResult(wr: number, wins: number, n: number): void {
   bar.append(a, b);
   const nums = document.createElement("div");
   nums.className = "wr-nums";
-  nums.textContent = `Đội A thắng ${wins} · Đội B thắng ${n - wins} (tổng ${n})`;
+  nums.textContent = `Ally wins ${wins} · Enemy wins ${n - wins} (of ${n})`;
   resultEl.append(big, label, bar, nums);
 }
 
@@ -244,13 +336,13 @@ function runSim(): void {
   const t0 = buildTeam(slots[0]);
   const t1 = buildTeam(slots[1]);
   if (t0.length === 0 || t1.length === 0) {
-    flashError("Cần ít nhất 1 hero ở mỗi đội trước khi SIM.");
+    flashError("Each team needs at least 1 hero before SIM.");
     return;
   }
   const n = Number(simCount.value);
   simBtn.disabled = true;
   const old = simBtn.textContent;
-  simBtn.textContent = "Đang mô phỏng...";
+  simBtn.textContent = "Simulating...";
   errEl.classList.add("hidden");
   // nhường frame cho browser cập nhật label trước khi chạy sync
   setTimeout(() => {
@@ -259,7 +351,7 @@ function runSim(): void {
       const { wr, wins } = winRate({ team0: t0, team1: t1, seed }, n);
       renderResult(wr, wins, n);
     } catch (e) {
-      flashError(`Sim lỗi: ${e instanceof Error ? e.message : String(e)}`);
+      flashError(`Sim error: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       simBtn.disabled = false;
       simBtn.textContent = old;
@@ -269,7 +361,7 @@ function runSim(): void {
 
 simBtn.addEventListener("click", runSim);
 simCount.addEventListener("change", () => {
-  simBtn.textContent = `SIM ${simCount.value} trận`;
+  simBtn.textContent = `SIM ${simCount.value} battles`;
 });
 
 renderAll();

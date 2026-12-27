@@ -10,3 +10,4 @@ app/dist/
 
 # hệ thống
 .DS_Store
+.gstack/

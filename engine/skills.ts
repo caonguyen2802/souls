@@ -13,7 +13,7 @@ import skillsJson from "../data/json/skills.json";
 import actionsJson from "../data/json/skill_actions.json";
 import targetsJson from "../data/json/skill_targets.json";
 import roundsJson from "../data/json/skill_rounds.json";
-import { Unit, DataBattleAction, BattleLogEntry, EStat } from "./types";
+import { Unit, DataBattleAction, BattleLogEntry, HitEvent, EStat } from "./types";
 import { applyDot } from "./turn";
 import { getDamage2 } from "./damage";
 
@@ -476,6 +476,7 @@ export interface SkillCtx {
   log: BattleLogEntry[];
   teams: [Unit[], Unit[]];
   prevAlive?: Set<Unit>;
+  onHit?: (e: HitEvent) => void;
 }
 
 function pushLog(ctx: SkillCtx, actor: Unit, kind: BattleLogEntry["kind"], target: Unit, amount: number, field: "damage" | "healed", note?: string): void {
@@ -536,7 +537,7 @@ function dealDamage(provider: Unit, target: Unit, a: ResolvedAction, ctx: SkillC
     action_key: a.key, find_id: 0, find_no: 0, bundle_key: 0, change_enable: false, effect_stack_value: 0,
     attack_action_ignore_defend: a.trueDamage, attack_action_penetration_rate: a.trueDamage ? 1 : undefined,
   };
-  const { damage } = getDamage2(actor, tgt, action, mul, true, { rng: ctx.rng, round: ctx.round, log: [] });
+  const { damage, crit } = getDamage2(actor, tgt, action, mul, true, { rng: ctx.rng, round: ctx.round, log: [] });
   let dmg = Math.max(1, Math.floor(damage * (1 + polarityRate(target, 18))));
   const recvEdit = polarityRate(target, 9204); // 9204/1006: buff dương = giảm damage nhận
   if (recvEdit !== 0) dmg = Math.max(1, Math.floor(dmg * (1 + recvEdit)));
@@ -562,6 +563,7 @@ function dealDamage(provider: Unit, target: Unit, a: ResolvedAction, ctx: SkillC
   target.lastHitBy = provider;              // TimingTarget (team 6)
   (provider.lastHitTargets ??= []).push(target); // TimingLastTarget (team 5)
   pushLog(ctx, provider, kind, target, dmg, "damage");
+  ctx.onHit?.({ actor: provider.mst, target: target.mst, damage: dmg, crit, kind: kind as HitEvent["kind"] });
 }
 
 function doHeal(provider: Unit, target: Unit, a: ResolvedAction, ctx: SkillCtx): void {
@@ -725,6 +727,7 @@ function applyAction(provider: Unit, target: Unit, a: ResolvedAction, ctx: Skill
       target.hp = Math.max(0, target.hp - dmg);
       if (target.hp <= 0) noteDeath(target, ctx.round);
       pushLog(ctx, provider, "effect", target, dmg, "damage", "healthDecrease");
+      ctx.onHit?.({ actor: provider.mst, target: target.mst, damage: dmg, crit: false, kind: "effect" });
       break;
     }
     case 9204: rt(target).effects.push({ type: 9204, cls: "buff", key: 0, stat: 9204, value: a.v1, flat: false, duration: 0, turnsLeft: 0 }); break;

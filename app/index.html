@@ -1,46 +1,64 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SOULS Team Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <header>
       <h1>SOULS <span>Team Builder</span></h1>
-      <p class="sub">Dựng đội 5 slot · Monte Carlo battle engine</p>
     </header>
     <main>
-      <section class="team-panel a">
-        <h2>Đội A</h2>
-        <div id="slots-a" class="slots"></div>
-      </section>
-      <section class="controls">
+      <div class="battle-arena">
+        <div class="formations">
+          <section class="formation ally" aria-label="Ally formation">
+            <header class="formation-head">
+              <h2>Ally Team</h2>
+              <span class="formation-count" id="count-a"></span>
+            </header>
+            <div id="slots-a" class="formation-grid"></div>
+          </section>
+          <div class="battle-divider" aria-hidden="true">
+            <span></span><em>VS</em><span></span>
+          </div>
+          <section class="formation enemy" aria-label="Enemy formation">
+            <header class="formation-head">
+              <h2>Enemy Team</h2>
+              <span class="formation-count" id="count-b"></span>
+            </header>
+            <div id="slots-b" class="formation-grid"></div>
+          </section>
+        </div>
+      </div>
+      <aside class="controls">
         <label class="count-label">
-          Số trận
+          Battles
           <select id="sim-count">
             <option value="500">500</option>
             <option value="1000" selected>1000</option>
             <option value="5000">5000</option>
           </select>
         </label>
-        <button id="sim-btn" type="button">SIM 1000 trận</button>
+        <button id="sim-btn" type="button">SIM 1000 battles</button>
         <p id="sim-error" class="sim-error hidden"></p>
         <div id="result" class="result hidden"></div>
-      </section>
-      <section class="team-panel b">
-        <h2>Đội B</h2>
-        <div id="slots-b" class="slots"></div>
-      </section>
+      </aside>
     </main>
-    <footer id="note">Chưa có: pet, equipment/rune, mastery — sim dựa trên base stats + skill script thật.</footer>
+    <footer id="note">Pets are display-only (not simulated). Equipment, runes and mastery are not simulated — battles use base stats + real skill scripts.</footer>
     <div id="picker" class="picker hidden">
       <div class="picker-box">
         <div class="picker-head">
-          <h3 id="picker-title">Chọn hero</h3>
+          <h3 id="picker-title">Select hero</h3>
           <button id="picker-close" type="button">✕</button>
         </div>
-        <input id="picker-search" type="search" placeholder="Tìm theo tên hoặc mst..." autocomplete="off" />
+        <input id="picker-search" type="search" placeholder="Search hero by name or mst..." autocomplete="off" />
         <div id="picker-tribes" class="chips"></div>
         <div id="picker-list" class="pick-list"></div>
       </div>
