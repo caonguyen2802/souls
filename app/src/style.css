@@ -174,7 +174,7 @@ main {
   position: absolute;
   inset: 0;
   background: var(--gold);
-  mask: url("/formation/frame.png") center / 100% 100% no-repeat;
+  mask: url("../public/formation/frame.png") center / 100% 100% no-repeat;
 }
 .hex:focus-visible { outline: none; }
 
@@ -207,11 +207,11 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/formation/empty-hero.png") center / 78% no-repeat;
+  background: url("../public/formation/empty-hero.png") center / 78% no-repeat;
   opacity: 0.6;
 }
 .hex.pet-hex.empty .slot-face::before {
-  background-image: url("/formation/empty-pet.png");
+  background-image: url("../public/formation/empty-pet.png");
   background-size: 88%;
 }
 

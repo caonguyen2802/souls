@@ -72,11 +72,11 @@ export function raceColor(race: Race): string {
 }
 
 export function heroPortraitUrl(e: CatalogEntry): string {
-  return `/heroes/${e.race}/${e.fan_id}/formation.png`;
+  return `${import.meta.env.BASE_URL}heroes/${e.race}/${e.fan_id}/formation.png`;
 }
 
 export function petPortraitUrl(p: PetInfo): string {
-  return `/pets/${p.id}/formation.png`;
+  return `${import.meta.env.BASE_URL}pets/${p.id}/formation.png`;
 }
 
 export interface HeroInfo {
