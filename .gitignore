@@ -1,0 +1,12 @@
+# RE artifacts — không đưa lên git (nhẹ nhàng nhất là 1.6GB, nặng nhất là DMCA)
+out/
+bin/
+*.ipa
+data/raw/
+
+# node + build
+node_modules/
+app/dist/
+
+# hệ thống
+.DS_Store

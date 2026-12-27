@@ -1,0 +1,70 @@
+
+bin/ipa_extract/Payload/SOULS.app/Frameworks/UnityFramework.framework/UnityFramework:	file format mach-o arm64
+
+Disassembly of section __TEXT,il2cpp:
+
+0000000001720d54 <il2cpp>:
+ 41135dc: bd404400     	ldr	s0, [x0, #0x44]
+ 41135e0: 5e21d800     	scvtf	s0, s0
+ 41135e4: bd40ac01     	ldr	s1, [x0, #0xac]
+ 41135e8: 5e21d821     	scvtf	s1, s1
+ 41135ec: 1e211800     	fdiv	s0, s0, s1
+ 41135f0: d65f03c0     	ret
+ 41135f4: d10143ff     	sub	sp, sp, #0x50
+ 41135f8: a9015ff8     	stp	x24, x23, [sp, #0x10]
+ 41135fc: a90257f6     	stp	x22, x21, [sp, #0x20]
+ 4113600: a9034ff4     	stp	x20, x19, [sp, #0x30]
+ 4113604: a9047bfd     	stp	x29, x30, [sp, #0x40]
+ 4113608: 910103fd     	add	x29, sp, #0x40
+ 411360c: aa0103f5     	mov	x21, x1
+ 4113610: aa0003f4     	mov	x20, x0
+ 4113614: b0015b53     	adrp	x19, 0x6c7c000 <_write+0x6c7c000>
+ 4113618: 396e9a68     	ldrb	w8, [x19, #0xba6]
+ 411361c: b0013b97     	adrp	x23, 0x6884000 <_UnityPLCrashReportHostArchitecture+0xe8dac>
+ 4113620: 911f82f7     	add	x23, x23, #0x7e0
+ 4113624: b0013cf6     	adrp	x22, 0x68b0000 <_UnityPLCrashReportHostArchitecture+0x114dac>
+ 4113628: 9122a2d6     	add	x22, x22, #0x8a8
+ 411362c: 37000248     	tbnz	w8, #0x0, 0x4113674 <il2cpp+0x29f2920>
+ 4113630: b0013ce0     	adrp	x0, 0x68b0000 <_UnityPLCrashReportHostArchitecture+0x114dac>
+ 4113634: 91230000     	add	x0, x0, #0x8c0
+ 4113638: 97563d7c     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 411363c: b0013ce0     	adrp	x0, 0x68b0000 <_UnityPLCrashReportHostArchitecture+0x114dac>
+ 4113640: 9122a000     	add	x0, x0, #0x8a8
+ 4113644: 97563d79     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 4113648: f0013cc0     	adrp	x0, 0x68ae000 <_UnityPLCrashReportHostArchitecture+0x112dac>
+ 411364c: 911a8000     	add	x0, x0, #0x6a0
+ 4113650: 97563d76     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 4113654: f0013cc0     	adrp	x0, 0x68ae000 <_UnityPLCrashReportHostArchitecture+0x112dac>
+ 4113658: 911aa000     	add	x0, x0, #0x6a8
+ 411365c: 97563d73     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 4113660: b0013b80     	adrp	x0, 0x6884000 <_UnityPLCrashReportHostArchitecture+0xe8dac>
+ 4113664: 911f8000     	add	x0, x0, #0x7e0
+ 4113668: 97563d70     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 411366c: 52800028     	mov	w8, #0x1                ; =1
+ 4113670: 392e9a68     	strb	w8, [x19, #0xba6]
+ 4113674: f94002e0     	ldr	x0, [x23]
+ 4113678: 97563e1d     	bl	0x16a2eec <_mono_class_get_checked+0x11ac>
+ 411367c: aa0003f3     	mov	x19, x0
+ 4113680: f94002c1     	ldr	x1, [x22]
+ 4113684: 9792e809     	bl	0x25cd6a8 <il2cpp+0xeac954>
+ 4113688: f9400e88     	ldr	x8, [x20, #0x18]
+ 411368c: 36000095     	tbz	w21, #0x0, 0x411369c <il2cpp+0x29f2948>
+ 4113690: b4000be8     	cbz	x8, 0x411380c <il2cpp+0x29f2ab8>
+ 4113694: 52801509     	mov	w9, #0xa8               ; =168
+ 4113698: 14000003     	b	0x41136a4 <il2cpp+0x29f2950>
+ 411369c: b4000b88     	cbz	x8, 0x411380c <il2cpp+0x29f2ab8>
+ 41136a0: 52801609     	mov	w9, #0xb0               ; =176
+ 41136a4: f8696915     	ldr	x21, [x8, x9]
+ 41136a8: b0015b56     	adrp	x22, 0x6c7c000 <_write+0x6c7c000>
+ 41136ac: 396e9ec8     	ldrb	w8, [x22, #0xba7]
+ 41136b0: b0013b98     	adrp	x24, 0x6884000 <_UnityPLCrashReportHostArchitecture+0xe8dac>
+ 41136b4: 9105a318     	add	x24, x24, #0x168
+ 41136b8: f0013cd7     	adrp	x23, 0x68ae000 <_UnityPLCrashReportHostArchitecture+0x112dac>
+ 41136bc: 911942f7     	add	x23, x23, #0x650
+ 41136c0: 37000128     	tbnz	w8, #0x0, 0x41136e4 <il2cpp+0x29f2990>
+ 41136c4: f0013cc0     	adrp	x0, 0x68ae000 <_UnityPLCrashReportHostArchitecture+0x112dac>
+ 41136c8: 91194000     	add	x0, x0, #0x650
+ 41136cc: 97563d57     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>
+ 41136d0: b0013b80     	adrp	x0, 0x6884000 <_UnityPLCrashReportHostArchitecture+0xe8dac>
+ 41136d4: 9105a000     	add	x0, x0, #0x168
+ 41136d8: 97563d54     	bl	0x16a2c28 <_mono_class_get_checked+0xee8>

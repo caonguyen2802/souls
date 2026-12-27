@@ -1,0 +1,52 @@
+# P1 HANDOFF — dump config game SOULS ra log, parse về máy
+
+Dylib: `SoulsDamageV3` (log `[SoulsV3]`). Parser: `p1_parse.py`. Đích: `data/raw/<name>.<ext>` + `data/catalog.json`.
+
+## Flow 1 lần cài
+
+1. Build: `cd /Users/NguyenCao/Desktop/souls_dump/src_3.4 && bash build.sh` → `SoulsDamageV3.3.dylib`
+2. TRƯỚC khi mở app: `nohup idevicesyslog >> /tmp/sd_full_p1.log 2>&1 &` (capture phải chạy TRƯỚC launch — dump bắn ở launch+12s)
+3. Kill app hẳn (swipe away) → cài dylib theo quy trình cũ → mở app → đợi 2–3 phút (dump ~40 file nhịp 60ms + thời gian decrypt)
+4. Kiểm tra log: `grep -c "P1B|" /tmp/sd_full_p1.log` và `grep "P1GO\|P1DONE\|P1ERR" /tmp/sd_full_p1.log | tail -20`
+
+## Parse
+
+```
+python3 /Users/NguyenCao/souls/tools/p1_parse.py /tmp/sd_full_p1.log
+```
+
+→ `data/raw/<name>.csv` + `data/catalog.json` + report stdout (mỗi file OK/THIEU/TRUNG/CAT).
+
+Log idevicesyslog có prefix syslog trước `[SoulsV3]` — parser search rfind, không anchor `^`. Dòng gãy định dạng được đếm vào 1 dòng `CANH BAO` tổng ở cuối report.
+
+## Validate
+
+- Report phải OK hết, không THIEU/TRUNG
+- Spot-check: `head -3 data/raw/Character.csv` (header + data rows), `LanguageSkillName.csv`
+- Chunk count: `grep -c "P1B|Character|"` khớp tổng chunk trong report
+- `Language.csv` chỉ có khi bật `sdP1Lang` (default ON)
+
+## Cờ NSUserDefaults (app SOULS)
+
+- `sdP1` — tắt/bật toàn bộ dump (default ON)
+- `sdP1Lang` — Language + LanguageSkillDesc (default ON)
+- `sdP1Lua` — config_data_item + config_function .lua (default ON)
+
+## Tag reference
+
+| Tag | Dạng | Ý nghĩa |
+|---|---|---|
+| `P1LS` | `P1LS\|ext\|name\|bytes` | catalog 1 file |
+| `P1GO` | `P1GO\|files=N` | bắt đầu dump |
+| `P1F` | `P1F\|name\|len=u` | độ dài sau unescape của 1 file |
+| `P1B` | `P1B\|name\|i/n\|chunk` | 1 chunk nội dung (escape `\` và `\n`) |
+| `P1ERR` | `P1ERR\|name\|reason` | lỗi 1 file |
+| `P1DONE` | `P1DONE\|files=N` | kết thúc dump |
+
+## Đích tiếp (sau parse OK)
+
+- mst↔tên: `Character.csv` (cột character_name) + `LanguageSkillName.csv`
+- Skill scripts: `CharacterSkill/Round/Target/Action/Execute/EffectData.csv` → port interpreter (P2)
+- Rune/equip: `ItemRune*.csv` + `ItemEquipment*.csv` → stat pipeline
+- Pet: `BattlePet*.csv` → pet config (PETCFG còn thiếu từ session trước)
+- Anger config: tìm bảng Skill/Anger trong `catalog.json`

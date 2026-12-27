@@ -1,0 +1,2646 @@
+{
+ "SecretSanctuaryCombatPower": {
+  "ext": "csv",
+  "bytes": 1853208
+ },
+ "GuildWarMatch": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "ActivityBingoRewardGroup": {
+  "ext": "csv",
+  "bytes": 1344
+ },
+ "Rank": {
+  "ext": "csv",
+  "bytes": 428
+ },
+ "ItemArtifact": {
+  "ext": "csv",
+  "bytes": 5420
+ },
+ "ActivityGachaItemInfo": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "GuildWarBattleGround": {
+  "ext": "csv",
+  "bytes": 512
+ },
+ "LangList": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "ContentAction": {
+  "ext": "csv",
+  "bytes": 832
+ },
+ "Mission": {
+  "ext": "csv",
+  "bytes": 96684
+ },
+ "ItemEquipStone": {
+  "ext": "csv",
+  "bytes": 88
+ },
+ "SkinPacks": {
+  "ext": "csv",
+  "bytes": 428
+ },
+ "RaidDropItem": {
+  "ext": "csv",
+  "bytes": 4120
+ },
+ "AbyssCaveInfo": {
+  "ext": "csv",
+  "bytes": 1688
+ },
+ "ItemEquipment": {
+  "ext": "csv",
+  "bytes": 13356
+ },
+ "GuildExtralBonus": {
+  "ext": "csv",
+  "bytes": 88
+ },
+ "ItemArtifactBreak": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "TalentShow": {
+  "ext": "csv",
+  "bytes": 1432
+ },
+ "EventDayMissionInfoReward": {
+  "ext": "csv",
+  "bytes": 1324
+ },
+ "RaidRanking": {
+  "ext": "csv",
+  "bytes": 1024
+ },
+ "EventScheduleInfo": {
+  "ext": "csv",
+  "bytes": 1068
+ },
+ "GuildPosition": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "DummyInfo": {
+  "ext": "csv",
+  "bytes": 384
+ },
+ "ItemRunePriceGrade": {
+  "ext": "csv",
+  "bytes": 320
+ },
+ "CharacterAwakenLevel": {
+  "ext": "csv",
+  "bytes": 664
+ },
+ "MainIconAtcive": {
+  "ext": "csv",
+  "bytes": 172
+ },
+ "ItemArtifactTranscend": {
+  "ext": "csv",
+  "bytes": 428
+ },
+ "ItemRuneBreak": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "GachaArtifactFree": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "Item": {
+  "ext": "csv",
+  "bytes": 34304
+ },
+ "SecretSanctuaryEnemy": {
+  "ext": "csv",
+  "bytes": 5804
+ },
+ "GachaFree": {
+  "ext": "csv",
+  "bytes": 128
+ },
+ "HeroGachaReward": {
+  "ext": "csv",
+  "bytes": 1452
+ },
+ "EventMissionReward": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "Quest": {
+  "ext": "csv",
+  "bytes": 20012
+ },
+ "ItemEquipmentEnhance": {
+  "ext": "csv",
+  "bytes": 9836
+ },
+ "TimeReward": {
+  "ext": "csv",
+  "bytes": 448
+ },
+ "ItemUse": {
+  "ext": "csv",
+  "bytes": 5632
+ },
+ "Cheat": {
+  "ext": "csv",
+  "bytes": 512
+ },
+ "EventLoginInfo": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "ActivityAddReward": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "StageBonusReward": {
+  "ext": "csv",
+  "bytes": 8768
+ },
+ "SecretSanctuaryMap": {
+  "ext": "csv",
+  "bytes": 27328
+ },
+ "GachaArtifactCountCondition": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "ChapterPacks": {
+  "ext": "csv",
+  "bytes": 7768
+ },
+ "Language": {
+  "ext": "csv",
+  "bytes": 5235308
+ },
+ "ActivityRouletteInfo": {
+  "ext": "csv",
+  "bytes": 448
+ },
+ "PrivilegeList": {
+  "ext": "csv",
+  "bytes": 1216
+ },
+ "GachaItemCountCondition": {
+  "ext": "csv",
+  "bytes": 280
+ },
+ "ServerList": {
+  "ext": "csv",
+  "bytes": 90112
+ },
+ "TrobleShootingInfo": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "ItemArtifactRecipe": {
+  "ext": "csv",
+  "bytes": 748
+ },
+ "ActivityRouletteReward": {
+  "ext": "csv",
+  "bytes": 1068
+ },
+ "TutorialInfo": {
+  "ext": "csv",
+  "bytes": 2072
+ },
+ "MallNovicePack": {
+  "ext": "csv",
+  "bytes": 2028
+ },
+ "GachaGauge": {
+  "ext": "csv",
+  "bytes": 172
+ },
+ "ActivityItemExchange": {
+  "ext": "csv",
+  "bytes": 4288
+ },
+ "MonopolyPacks": {
+  "ext": "csv",
+  "bytes": 1472
+ },
+ "SettingRechargeItem": {
+  "ext": "csv",
+  "bytes": 108
+ },
+ "PopUpPacks": {
+  "ext": "csv",
+  "bytes": 1371884
+ },
+ "AdvancedDuelMatch": {
+  "ext": "csv",
+  "bytes": 172
+ },
+ "RewardArtifact": {
+  "ext": "csv",
+  "bytes": 3072
+ },
+ "AchievementInfo": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "CharacterChange": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "EventDayMissionInfo": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "SuperMonthlyPrivilege": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "ExplorationInfo": {
+  "ext": "csv",
+  "bytes": 728
+ },
+ "RaidInfo": {
+  "ext": "csv",
+  "bytes": 300
+ },
+ "TownshopItemRotation": {
+  "ext": "csv",
+  "bytes": 300
+ },
+ "DailyOfferPacks": {
+  "ext": "csv",
+  "bytes": 7980
+ },
+ "AccountLevel": {
+  "ext": "csv",
+  "bytes": 10584
+ },
+ "Storeid": {
+  "ext": "csv",
+  "bytes": 684
+ },
+ "AdvancedGrade": {
+  "ext": "csv",
+  "bytes": 6016
+ },
+ "ArenaGrade": {
+  "ext": "csv",
+  "bytes": 1196
+ },
+ "SecretSanctuaryInfo": {
+  "ext": "csv",
+  "bytes": 1088
+ },
+ "LanguageSkillDesc": {
+  "ext": "csv",
+  "bytes": 3001836
+ },
+ "ItemArtifactRarity": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "SecretSanctuaryBuff": {
+  "ext": "csv",
+  "bytes": 2156
+ },
+ "MissionActionDetail": {
+  "ext": "csv",
+  "bytes": 6144
+ },
+ "CharacterSkillExecute": {
+  "ext": "csv",
+  "bytes": 684
+ },
+ "TownshopItemList": {
+  "ext": "csv",
+  "bytes": 20800
+ },
+ "HallOfFame": {
+  "ext": "csv",
+  "bytes": 3520
+ },
+ "ActivityList": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "DimensionInfo": {
+  "ext": "csv",
+  "bytes": 984
+ },
+ "ItemEquipStoneEnchant": {
+  "ext": "csv",
+  "bytes": 876
+ },
+ "TalentBuffTypeSign": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "DimensionBuff": {
+  "ext": "csv",
+  "bytes": 876
+ },
+ "CharacterGrade": {
+  "ext": "csv",
+  "bytes": 2456
+ },
+ "CharacterSkillRound": {
+  "ext": "csv",
+  "bytes": 2944
+ },
+ "ItemEquipPartType": {
+  "ext": "csv",
+  "bytes": 108
+ },
+ "EventPassReward": {
+  "ext": "csv",
+  "bytes": 984
+ },
+ "EndlessTower": {
+  "ext": "csv",
+  "bytes": 180928
+ },
+ "TalentBuff": {
+  "ext": "csv",
+  "bytes": 408
+ },
+ "ItemRuneEnchant": {
+  "ext": "csv",
+  "bytes": 9752
+ },
+ "PeriodMissionInfo": {
+  "ext": "csv",
+  "bytes": 64
+ },
+ "GachaSelection": {
+  "ext": "csv",
+  "bytes": 664
+ },
+ "GuildBossInfo": {
+  "ext": "csv",
+  "bytes": 5720
+ },
+ "AccountBoard": {
+  "ext": "csv",
+  "bytes": 1004
+ },
+ "JourneyGuide": {
+  "ext": "csv",
+  "bytes": 408
+ },
+ "GachaItem": {
+  "ext": "csv",
+  "bytes": 320
+ },
+ "MallList": {
+  "ext": "csv",
+  "bytes": 1408
+ },
+ "GuildWarCycle": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "AccountRecord": {
+  "ext": "csv",
+  "bytes": 88
+ },
+ "ItemEquipStonePriceGrade": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "AbyssCaveEnemylocation": {
+  "ext": "csv",
+  "bytes": 448
+ },
+ "ItemEquipmentBreak": {
+  "ext": "csv",
+  "bytes": 448
+ },
+ "GuildMissionFailPool": {
+  "ext": "csv",
+  "bytes": 44
+ },
+ "GuildMission": {
+  "ext": "csv",
+  "bytes": 216
+ },
+ "ExplorationMission": {
+  "ext": "csv",
+  "bytes": 14400
+ },
+ "ActivityBingoInfo": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "CharacterLevelUp": {
+  "ext": "csv",
+  "bytes": 15104
+ },
+ "ActivityMonopolyInfo": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "ActivityMonopolyReward": {
+  "ext": "csv",
+  "bytes": 1368
+ },
+ "ItemEquipStoneRarity": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "VipLevel": {
+  "ext": "csv",
+  "bytes": 984
+ },
+ "ArenaSeasonInfo": {
+  "ext": "csv",
+  "bytes": 2028
+ },
+ "ActivityMonopolyCard": {
+  "ext": "csv",
+  "bytes": 320
+ },
+ "GuildActivityRank": {
+  "ext": "csv",
+  "bytes": 14104
+ },
+ "Reward": {
+  "ext": "csv",
+  "bytes": 1958400
+ },
+ "ChattingNotice": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "ActivityDoubleDiceReward": {
+  "ext": "csv",
+  "bytes": 10456
+ },
+ "LanguageSkillName": {
+  "ext": "csv",
+  "bytes": 126380
+ },
+ "CharacterSkill": {
+  "ext": "csv",
+  "bytes": 60844
+ },
+ "DungeonInfo": {
+  "ext": "csv",
+  "bytes": 216
+ },
+ "MallPeriodicPack": {
+  "ext": "csv",
+  "bytes": 23744
+ },
+ "GachaTribeRotation": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "ActivitySubList": {
+  "ext": "csv",
+  "bytes": 20376
+ },
+ "AdvancedShopShop": {
+  "ext": "csv",
+  "bytes": 812
+ },
+ "RaidSchedule": {
+  "ext": "csv",
+  "bytes": 300
+ },
+ "SoulChainLevelUp": {
+  "ext": "csv",
+  "bytes": 55212
+ },
+ "Map": {
+  "ext": "csv",
+  "bytes": 667928
+ },
+ "Engraving": {
+  "ext": "csv",
+  "bytes": 2560
+ },
+ "GuildBaseBonus": {
+  "ext": "csv",
+  "bytes": 4608
+ },
+ "GachaCharacterList": {
+  "ext": "csv",
+  "bytes": 280
+ },
+ "ItemEquipmentAdvancement": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "TutorialAction": {
+  "ext": "csv",
+  "bytes": 20888
+ },
+ "ItemCategory": {
+  "ext": "csv",
+  "bytes": 492
+ },
+ "CharacterSkillTarget": {
+  "ext": "csv",
+  "bytes": 67840
+ },
+ "ItemEquipmentTranscend": {
+  "ext": "csv",
+  "bytes": 620
+ },
+ "AdvancedDuelInfo": {
+  "ext": "csv",
+  "bytes": 128
+ },
+ "ReturnUser": {
+  "ext": "csv",
+  "bytes": 3052
+ },
+ "AdvancedBot": {
+  "ext": "csv",
+  "bytes": 1367212
+ },
+ "StatType": {
+  "ext": "csv",
+  "bytes": 536
+ },
+ "AbyssCaveEnemyInfo": {
+  "ext": "csv",
+  "bytes": 6872
+ },
+ "ContentCategory": {
+  "ext": "csv",
+  "bytes": 2092
+ },
+ "GachaArtifactList": {
+  "ext": "csv",
+  "bytes": 1752
+ },
+ "EventMissionInfo": {
+  "ext": "csv",
+  "bytes": 172
+ },
+ "DeathGuide": {
+  "ext": "csv",
+  "bytes": 512
+ },
+ "SlangFilter": {
+  "ext": "csv",
+  "bytes": 677868
+ },
+ "ItemArtifactEnhance": {
+  "ext": "csv",
+  "bytes": 8812
+ },
+ "MallIndependent": {
+  "ext": "csv",
+  "bytes": 684
+ },
+ "GachaItemList": {
+  "ext": "csv",
+  "bytes": 1452
+ },
+ "GuildBoss": {
+  "ext": "csv",
+  "bytes": 768
+ },
+ "PeriodBonusMission": {
+  "ext": "csv",
+  "bytes": 512
+ },
+ "MemoryRuneMission": {
+  "ext": "csv",
+  "bytes": 10008
+ },
+ "ItemRuneDroup": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "SecretSanctuaryRewardSetting": {
+  "ext": "csv",
+  "bytes": 1816
+ },
+ "ActivityCardGacha": {
+  "ext": "csv",
+  "bytes": 428
+ },
+ "GachaCondition": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "AccountCreateData": {
+  "ext": "csv",
+  "bytes": 256
+ },
+ "GachaCountCondition": {
+  "ext": "csv",
+  "bytes": 812
+ },
+ "RelicLevelUp": {
+  "ext": "csv",
+  "bytes": 1324
+ },
+ "ActivityMissionList": {
+  "ext": "csv",
+  "bytes": 53336
+ },
+ "RoulettePacks": {
+  "ext": "csv",
+  "bytes": 2476
+ },
+ "RewardSideOption": {
+  "ext": "csv",
+  "bytes": 684
+ },
+ "ActivityDoubleDiceInfo": {
+  "ext": "csv",
+  "bytes": 620
+ },
+ "EventLoginReward": {
+  "ext": "csv",
+  "bytes": 364
+ },
+ "AncestorTomb": {
+  "ext": "csv",
+  "bytes": 268760
+ },
+ "CharacterSkillEffectData": {
+  "ext": "csv",
+  "bytes": 1280
+ },
+ "SummonHolidayPacks": {
+  "ext": "csv",
+  "bytes": 2136
+ },
+ "EquipStoneDisassemble": {
+  "ext": "csv",
+  "bytes": 152
+ },
+ "ItemArtifactCraft": {
+  "ext": "csv",
+  "bytes": 3032
+ },
+ "ItemEquipStoneOption": {
+  "ext": "csv",
+  "bytes": 1516
+ },
+ "SpeciesBonus": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "SoulChainInfo": {
+  "ext": "csv",
+  "bytes": 1856
+ },
+ "AdvancedSeasonInfo": {
+  "ext": "csv",
+  "bytes": 876
+ },
+ "EngravingLevel": {
+  "ext": "csv",
+  "bytes": 1752
+ },
+ "EquipStoneFusion": {
+  "ext": "csv",
+  "bytes": 856
+ },
+ "MonthCard": {
+  "ext": "csv",
+  "bytes": 728
+ },
+ "CharacterAwaken": {
+  "ext": "csv",
+  "bytes": 3648
+ },
+ "ActivityRouletteText": {
+  "ext": "csv",
+  "bytes": 556
+ },
+ "GachaArtifact": {
+  "ext": "csv",
+  "bytes": 300
+ },
+ "RelicInfo": {
+  "ext": "csv",
+  "bytes": 300
+ },
+ "AccountPortrait": {
+  "ext": "csv",
+  "bytes": 2412
+ },
+ "CaveWantedPacks": {
+  "ext": "csv",
+  "bytes": 2304
+ },
+ "HonorArenaPacks": {
+  "ext": "csv",
+  "bytes": 3052
+ },
+ "Talent": {
+  "ext": "csv",
+  "bytes": 7980
+ },
+ "Review": {
+  "ext": "csv",
+  "bytes": 536
+ },
+ "CharacterBreak": {
+  "ext": "csv",
+  "bytes": 448
+ },
+ "PeriodMission": {
+  "ext": "csv",
+  "bytes": 1688
+ },
+ "CharacterSkillAction": {
+  "ext": "csv",
+  "bytes": 119084
+ },
+ "ActivityNewHero": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "EventPassinfo": {
+  "ext": "csv",
+  "bytes": 128
+ },
+ "TalentEffect": {
+  "ext": "csv",
+  "bytes": 2412
+ },
+ "GlobalSetting": {
+  "ext": "csv",
+  "bytes": 14444
+ },
+ "ItemEquipStoneSet": {
+  "ext": "csv",
+  "bytes": 384
+ },
+ "AchievementMission": {
+  "ext": "csv",
+  "bytes": 28652
+ },
+ "ItemArtifactRecipeBreak": {
+  "ext": "csv",
+  "bytes": 236
+ },
+ "SettingRecharge": {
+  "ext": "csv",
+  "bytes": 576
+ },
+ "ArenaDuelMatch": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "GuildWarInfo": {
+  "ext": "csv",
+  "bytes": 664
+ },
+ "Character": {
+  "ext": "csv",
+  "bytes": 21632
+ },
+ "MallSubList": {
+  "ext": "csv",
+  "bytes": 1240
+ },
+ "ItemEquipmentGrade": {
+  "ext": "csv",
+  "bytes": 600
+ },
+ "DoubleDicePack": {
+  "ext": "csv",
+  "bytes": 1984
+ },
+ "ItemRuneSubOption": {
+  "ext": "csv",
+  "bytes": 1452
+ },
+ "ActivityRankReward": {
+  "ext": "csv",
+  "bytes": 1600
+ },
+ "GuildInfo": {
+  "ext": "csv",
+  "bytes": 536
+ },
+ "ItemRune": {
+  "ext": "csv",
+  "bytes": 984
+ },
+ "GachaArtifactGauge": {
+  "ext": "csv",
+  "bytes": 192
+ },
+ "RewardRune": {
+  "ext": "csv",
+  "bytes": 1516
+ },
+ "RewardItemMultiOption": {
+  "ext": "csv",
+  "bytes": 44972
+ },
+ "TrobleShootingReward": {
+  "ext": "csv",
+  "bytes": 611520
+ },
+ "BingoPacks": {
+  "ext": "csv",
+  "bytes": 1752
+ },
+ "GachaCharacter": {
+  "ext": "csv",
+  "bytes": 664
+ },
+ "SettingRechargeMapMoney": {
+  "ext": "csv",
+  "bytes": 135276
+ },
+ "VipPrivilege": {
+  "ext": "csv",
+  "bytes": 5100
+ },
+ "MallGemShop": {
+  "ext": "csv",
+  "bytes": 2200
+ },
+ "AccountTitle": {
+  "ext": "csv",
+  "bytes": 2476
+ },
+ "TreasureChestPacks": {
+  "ext": "csv",
+  "bytes": 2136
+ },
+ "ArenaDuelInfo": {
+  "ext": "csv",
+  "bytes": 384
+ },
+ "GachaExceptionCharacter": {
+  "ext": "csv",
+  "bytes": 344
+ },
+ "RaidDungeon": {
+  "ext": "csv",
+  "bytes": 3608
+ },
+ "ContentsInfo": {
+  "ext": "csv",
+  "bytes": 5464
+ },
+ "AbyssCaveEnemyReward": {
+  "ext": "csv",
+  "bytes": 28312
+ },
+ "DimensionMap": {
+  "ext": "csv",
+  "bytes": 24728
+ },
+ "RewardEquip": {
+  "ext": "csv",
+  "bytes": 7808
+ },
+ "VipPacks": {
+  "ext": "csv",
+  "bytes": 6616
+ },
+ "ArenaBot": {
+  "ext": "csv",
+  "bytes": 9088
+ },
+ "GoogleExclusivePacks": {
+  "ext": "csv",
+  "bytes": 1280
+ },
+ "SettingRechargeMapItem": {
+  "ext": "csv",
+  "bytes": 521752
+ },
+ "TownshopInfo": {
+  "ext": "csv",
+  "bytes": 1216
+ },
+ "CharacterUnlockReward": {
+  "ext": "csv",
+  "bytes": 13720
+ },
+ "SkillUnlock2": {
+  "ext": "csv",
+  "bytes": 728
+ },
+ "MissionAction": {
+  "ext": "csv",
+  "bytes": 3456
+ },
+ "CharacterLevelUpRefundRule": {
+  "ext": "csv",
+  "bytes": 88
+ },
+ "GuildIcon": {
+  "ext": "csv",
+  "bytes": 512
+ },
+ "PopupLayerWorldCaveDungeonAPCharge": {
+  "ext": "lua",
+  "bytes": 9792
+ },
+ "DebugProgressPopup": {
+  "ext": "lua",
+  "bytes": 2368
+ },
+ "PopupLayerWorldArenaChampion_Result": {
+  "ext": "lua",
+  "bytes": 10584
+ },
+ "DebugCsGacha": {
+  "ext": "lua",
+  "bytes": 5312
+ },
+ "PopupLayerWorldArenaGlobalRanking": {
+  "ext": "lua",
+  "bytes": 9304
+ },
+ "PopupLayerEventMissionPass_Pass": {
+  "ext": "lua",
+  "bytes": 23980
+ },
+ "PopupLayerGuildOptionDetail": {
+  "ext": "lua",
+  "bytes": 8984
+ },
+ "DebugCsEditorItemDetailItem": {
+  "ext": "lua",
+  "bytes": 6060
+ },
+ "LayerBattleViewerSkill": {
+  "ext": "lua",
+  "bytes": 2476
+ },
+ "PopupPet": {
+  "ext": "lua",
+  "bytes": 26412
+ },
+ "PopupLayerWorldCaveDungeonRankingReward": {
+  "ext": "lua",
+  "bytes": 17024
+ },
+ "PopupLayerEventSpecialBoss": {
+  "ext": "lua",
+  "bytes": 10944
+ },
+ "PopupLayerShopPurchaseBonus": {
+  "ext": "lua",
+  "bytes": 7040
+ },
+ "PopupLayerWorldDimensionHeroSelect": {
+  "ext": "lua",
+  "bytes": 17408
+ },
+ "PopupSelectProgress": {
+  "ext": "lua",
+  "bytes": 8216
+ },
+ "PopupViewerClear": {
+  "ext": "lua",
+  "bytes": 896
+ },
+ "PopupLayerPet": {
+  "ext": "lua",
+  "bytes": 35264
+ },
+ "PopupLayerEventArena_Ranking": {
+  "ext": "lua",
+  "bytes": 6040
+ },
+ "DebugCsTool_GuildRaid": {
+  "ext": "lua",
+  "bytes": 4696
+ },
+ "class": {
+  "ext": "lua",
+  "bytes": 3328
+ },
+ "PopupLayerHeroTalentAbility": {
+  "ext": "lua",
+  "bytes": 5996
+ },
+ "PopupLayerMainMail": {
+  "ext": "lua",
+  "bytes": 11456
+ },
+ "PopupItemArmorSwap": {
+  "ext": "lua",
+  "bytes": 60332
+ },
+ "PopupLayerWorldAdvanceArenaSeason_Start": {
+  "ext": "lua",
+  "bytes": 1900
+ },
+ "PopupHeroNewSkin": {
+  "ext": "lua",
+  "bytes": 10220
+ },
+ "DebugCsTool_NewItemArtifact": {
+  "ext": "lua",
+  "bytes": 13272
+ },
+ "PopupLayerHeroChange": {
+  "ext": "lua",
+  "bytes": 6720
+ },
+ "DebugCsTool_GuildPoint": {
+  "ext": "lua",
+  "bytes": 2008
+ },
+ "LayerMainSeason": {
+  "ext": "lua",
+  "bytes": 22124
+ },
+ "PopupLayerEventSpecialBossSkill": {
+  "ext": "lua",
+  "bytes": 12056
+ },
+ "PopupLayerShopPurchase": {
+  "ext": "lua",
+  "bytes": 41900
+ },
+ "PopupChatLanguage": {
+  "ext": "lua",
+  "bytes": 4972
+ },
+ "PopupLayerWorldArenaSeason_LeagueGuide": {
+  "ext": "lua",
+  "bytes": 5016
+ },
+ "PopupLayerHeroGachaChange": {
+  "ext": "lua",
+  "bytes": 7192
+ },
+ "PopupHero": {
+  "ext": "lua",
+  "bytes": 130048
+ },
+ "PopupLayerNpcHeritageBook": {
+  "ext": "lua",
+  "bytes": 7128
+ },
+ "LuaCoroutine": {
+  "ext": "lua",
+  "bytes": 2008
+ },
+ "PopupLayerGuildRaidResult": {
+  "ext": "lua",
+  "bytes": 13164
+ },
+ "PopupLayerShopAdvancedPass": {
+  "ext": "lua",
+  "bytes": 7296
+ },
+ "PopupLayerEventListCalendar": {
+  "ext": "lua",
+  "bytes": 18112
+ },
+ "DebugCsTool_BattleArena": {
+  "ext": "lua",
+  "bytes": 1856
+ },
+ "config_function": {
+  "ext": "lua",
+  "bytes": 317400
+ },
+ "PopupLayerHeroGachaPercentage": {
+  "ext": "lua",
+  "bytes": 22552
+ },
+ "PopupLayerEventUserMission": {
+  "ext": "lua",
+  "bytes": 20504
+ },
+ "PopupItemRuneChangeOption": {
+  "ext": "lua",
+  "bytes": 28184
+ },
+ "PopupLayerMainOption": {
+  "ext": "lua",
+  "bytes": 31916
+ },
+ "PopupLayerHeroTalent": {
+  "ext": "lua",
+  "bytes": 19160
+ },
+ "PopupItemHeritageEnhance": {
+  "ext": "lua",
+  "bytes": 23576
+ },
+ "PopupHeroExpand": {
+  "ext": "lua",
+  "bytes": 3308
+ },
+ "SceneMain": {
+  "ext": "lua",
+  "bytes": 138668
+ },
+ "PopupLayerMainSeasonPass": {
+  "ext": "lua",
+  "bytes": 15320
+ },
+ "PopupLayerHeroExclusiveEquip": {
+  "ext": "lua",
+  "bytes": 25900
+ },
+ "PopupLayerEventSlotTacticsHeroInfo": {
+  "ext": "lua",
+  "bytes": 11116
+ },
+ "PopupLayerGuildWarResult": {
+  "ext": "lua",
+  "bytes": 32384
+ },
+ "PopupHeroMasteryDashBoard": {
+  "ext": "lua",
+  "bytes": 10648
+ },
+ "PopupContentGuideDetail": {
+  "ext": "lua",
+  "bytes": 1324
+ },
+ "PopupLayerMissionForgeMakingResult": {
+  "ext": "lua",
+  "bytes": 4588
+ },
+ "PopupLayerHeroFusionInfo": {
+  "ext": "lua",
+  "bytes": 7872
+ },
+ "LayerBattleViewer": {
+  "ext": "lua",
+  "bytes": 17388
+ },
+ "DebugTestSkin": {
+  "ext": "lua",
+  "bytes": 5484
+ },
+ "DebugContentReward": {
+  "ext": "lua",
+  "bytes": 5996
+ },
+ "LuaAsyncTask": {
+  "ext": "lua",
+  "bytes": 280
+ },
+ "PopupLayerGuildBossOptions": {
+  "ext": "lua",
+  "bytes": 7148
+ },
+ "PopupLayerWorldDimensionInside": {
+  "ext": "lua",
+  "bytes": 55148
+ },
+ "PopupLayerBattleDeckInfo": {
+  "ext": "lua",
+  "bytes": 15916
+ },
+ "PopupLayerPetChangeOption": {
+  "ext": "lua",
+  "bytes": 9132
+ },
+ "PopupLayerShopMonthlyCardExtended": {
+  "ext": "lua",
+  "bytes": 7640
+ },
+ "config_reddot": {
+  "ext": "lua",
+  "bytes": 88384
+ },
+ "PopupLayerEventGuildMimic": {
+  "ext": "lua",
+  "bytes": 41004
+ },
+ "PopupLayerHeroFusionAuto": {
+  "ext": "lua",
+  "bytes": 13868
+ },
+ "PopupLayerGuildRaidHeroSelect": {
+  "ext": "lua",
+  "bytes": 22680
+ },
+ "PopupItemInfo": {
+  "ext": "lua",
+  "bytes": 9408
+ },
+ "DebugCsTool_BattleTower": {
+  "ext": "lua",
+  "bytes": 8856
+ },
+ "PopupLayerMainBattleSeasonDungeonInfo": {
+  "ext": "lua",
+  "bytes": 10220
+ },
+ "config_enum": {
+  "ext": "lua",
+  "bytes": 58880
+ },
+ "json": {
+  "ext": "lua",
+  "bytes": 13100
+ },
+ "PopupChapterMove": {
+  "ext": "lua",
+  "bytes": 3672
+ },
+ "PopupLayerHeroLinkStart": {
+  "ext": "lua",
+  "bytes": 7404
+ },
+ "PopupLayerHeroGachaResult": {
+  "ext": "lua",
+  "bytes": 31064
+ },
+ "PopupHeroOvercome": {
+  "ext": "lua",
+  "bytes": 4672
+ },
+ "PopupLayerEventGrowth": {
+  "ext": "lua",
+  "bytes": 9088
+ },
+ "PopupViewerMeter": {
+  "ext": "lua",
+  "bytes": 47532
+ },
+ "PopupLayerMainEventPassPurchase": {
+  "ext": "lua",
+  "bytes": 13120
+ },
+ "PopupReview": {
+  "ext": "lua",
+  "bytes": 5184
+ },
+ "DebugCsTool_GuildMimic": {
+  "ext": "lua",
+  "bytes": 4824
+ },
+ "PopupLayerEventHeroCardMatch": {
+  "ext": "lua",
+  "bytes": 8664
+ },
+ "PopupLayerEventTreasureHunt_Main": {
+  "ext": "lua",
+  "bytes": 29612
+ },
+ "PopupLayerEventMimicItem": {
+  "ext": "lua",
+  "bytes": 1816
+ },
+ "DebugCsEditorItem": {
+  "ext": "lua",
+  "bytes": 12224
+ },
+ "PopupLayerEventNotice": {
+  "ext": "lua",
+  "bytes": 7128
+ },
+ "PopupLayerMainSeasonBoardOptionList": {
+  "ext": "lua",
+  "bytes": 9600
+ },
+ "PopupLayerMissionCrafting": {
+  "ext": "lua",
+  "bytes": 30872
+ },
+ "DebugCsToolPopup": {
+  "ext": "lua",
+  "bytes": 12160
+ },
+ "PopupLayerWorldTileClear": {
+  "ext": "lua",
+  "bytes": 2392
+ },
+ "PopupLayerEventSelectBattleMatchStart": {
+  "ext": "lua",
+  "bytes": 3180
+ },
+ "PopupLayerMainTask": {
+  "ext": "lua",
+  "bytes": 25344
+ },
+ "PopupSkip": {
+  "ext": "lua",
+  "bytes": 768
+ },
+ "PopupLayerHeroFusionResult": {
+  "ext": "lua",
+  "bytes": 9368
+ },
+ "PopupLayerGuild": {
+  "ext": "lua",
+  "bytes": 48620
+ },
+ "PopupLayerEventBingo_Bingo": {
+  "ext": "lua",
+  "bytes": 26904
+ },
+ "PopupLayerGuildRaidMatchHistory": {
+  "ext": "lua",
+  "bytes": 5376
+ },
+ "PopupLayerWorldArenaGlobal": {
+  "ext": "lua",
+  "bytes": 127020
+ },
+ "DebugGatewaySelect": {
+  "ext": "lua",
+  "bytes": 4012
+ },
+ "PopupLayerShopMonthlyCardExperience": {
+  "ext": "lua",
+  "bytes": 1536
+ },
+ "PopupLayerEventMissionPass": {
+  "ext": "lua",
+  "bytes": 5440
+ },
+ "PopupHeroMastery": {
+  "ext": "lua",
+  "bytes": 48748
+ },
+ "PopupLayerWorldArenaSeason_Reward": {
+  "ext": "lua",
+  "bytes": 16320
+ },
+ "LayerStart": {
+  "ext": "lua",
+  "bytes": 20524
+ },
+ "DebugViewerMisstionId": {
+  "ext": "lua",
+  "bytes": 2688
+ },
+ "config_data_item": {
+  "ext": "lua",
+  "bytes": 5056
+ },
+ "PopupLayerWorldArenaSeason_WeeklyReward": {
+  "ext": "lua",
+  "bytes": 2368
+ },
+ "PopupLayerEventReturnPass": {
+  "ext": "lua",
+  "bytes": 17624
+ },
+ "PopupMiniReward": {
+  "ext": "lua",
+  "bytes": 2412
+ },
+ "PopupLayerGuildWarMatchHistory": {
+  "ext": "lua",
+  "bytes": 13696
+ },
+ "PopupLayerEventAttendance": {
+  "ext": "lua",
+  "bytes": 8216
+ },
+ "DebugSetComebackDate": {
+  "ext": "lua",
+  "bytes": 3308
+ },
+ "xlua": {
+  "ext": "lua",
+  "bytes": 8064
+ },
+ "PopupLayerEventSpecialBossBuffCard": {
+  "ext": "lua",
+  "bytes": 1344
+ },
+ "DebugTestURL": {
+  "ext": "lua",
+  "bytes": 9388
+ },
+ "PopupLayerEventMimicCatch": {
+  "ext": "lua",
+  "bytes": 8064
+ },
+ "PopupLayerWorldTileBuffCardSwap": {
+  "ext": "lua",
+  "bytes": 5120
+ },
+ "PopupChatUserInfo": {
+  "ext": "lua",
+  "bytes": 5740
+ },
+ "PopupHeroSkill": {
+  "ext": "lua",
+  "bytes": 14444
+ },
+ "PopupLayerGuildWarMain": {
+  "ext": "lua",
+  "bytes": 69164
+ },
+ "DebugOwlControl": {
+  "ext": "lua",
+  "bytes": 3372
+ },
+ "PopupLayerEventSlotTacticsMove": {
+  "ext": "lua",
+  "bytes": 12248
+ },
+ "PopupChatOption": {
+  "ext": "lua",
+  "bytes": 11456
+ },
+ "DebugCsTool_BattleChapter": {
+  "ext": "lua",
+  "bytes": 6720
+ },
+ "PopupLayerGuildOption": {
+  "ext": "lua",
+  "bytes": 13528
+ },
+ "PopupLayerWorldDimensionMap": {
+  "ext": "lua",
+  "bytes": 6592
+ },
+ "PopupLayerWorldArenaSeason": {
+  "ext": "lua",
+  "bytes": 53336
+ },
+ "DebugCsHeroAllEdit": {
+  "ext": "lua",
+  "bytes": 26240
+ },
+ "PopupLayerEventBingo": {
+  "ext": "lua",
+  "bytes": 8428
+ },
+ "PopupLayerMissionRuneInfo": {
+  "ext": "lua",
+  "bytes": 1880
+ },
+ "PopupItemPath": {
+  "ext": "lua",
+  "bytes": 3756
+ },
+ "PopupLayerMainBattleSeasonMissionInfo": {
+  "ext": "lua",
+  "bytes": 2752
+ },
+ "PopupUserInfo": {
+  "ext": "lua",
+  "bytes": 19564
+ },
+ "PopupLayerEventLuckyPuzzle_Bingo": {
+  "ext": "lua",
+  "bytes": 33600
+ },
+ "DebugViewerDetail": {
+  "ext": "lua",
+  "bytes": 22080
+ },
+ "PopupLayerHeroGacha": {
+  "ext": "lua",
+  "bytes": 38552
+ },
+ "PopupItemArtifactTranscend": {
+  "ext": "lua",
+  "bytes": 26688
+ },
+ "LayerUiTop": {
+  "ext": "lua",
+  "bytes": 7896
+ },
+ "DebugCsTool_QuestEdit": {
+  "ext": "lua",
+  "bytes": 10008
+ },
+ "DebugPopupCall": {
+  "ext": "lua",
+  "bytes": 4696
+ },
+ "PopupLayerPetWish": {
+  "ext": "lua",
+  "bytes": 9708
+ },
+ "PopupLayerEventChampionArena_Match": {
+  "ext": "lua",
+  "bytes": 14976
+ },
+ "PopupContentOpen": {
+  "ext": "lua",
+  "bytes": 1304
+ },
+ "PopupLayerMainSeasonBoard": {
+  "ext": "lua",
+  "bytes": 57624
+ },
+ "PopupItemRuneSelectOption": {
+  "ext": "lua",
+  "bytes": 2200
+ },
+ "PopupItemArmorEnhance": {
+  "ext": "lua",
+  "bytes": 19564
+ },
+ "DebugCsTool_MonthlyCards": {
+  "ext": "lua",
+  "bytes": 7384
+ },
+ "PopupItemArtifactEnhanceOptionList": {
+  "ext": "lua",
+  "bytes": 4160
+ },
+ "PopupMaintenance": {
+  "ext": "lua",
+  "bytes": 2136
+ },
+ "PopupLayerMainEventEastereggReward": {
+  "ext": "lua",
+  "bytes": 2112
+ },
+ "PopupLayerEventLogin10day": {
+  "ext": "lua",
+  "bytes": 8216
+ },
+ "DebugCsTool_EditRune": {
+  "ext": "lua",
+  "bytes": 8300
+ },
+ "PopupLayerEvent_Exchange": {
+  "ext": "lua",
+  "bytes": 6060
+ },
+ "PopupLayerEventCaveSpecialBoss_Ranking": {
+  "ext": "lua",
+  "bytes": 14296
+ },
+ "PopupLayerMissionShop": {
+  "ext": "lua",
+  "bytes": 33964
+ },
+ "PopupViewerResult": {
+  "ext": "lua",
+  "bytes": 68076
+ },
+ "DebugViewerNewBuff": {
+  "ext": "lua",
+  "bytes": 18392
+ },
+ "PopupLayerWorldCaveDungeonSpecialSkill": {
+  "ext": "lua",
+  "bytes": 4076
+ },
+ "PopupLayerMainSeasonBoardMakingResult": {
+  "ext": "lua",
+  "bytes": 3968
+ },
+ "PopupLayerShopVipLevelup": {
+  "ext": "lua",
+  "bytes": 6080
+ },
+ "PopupLayerEventSlotTactics": {
+  "ext": "lua",
+  "bytes": 9432
+ },
+ "PopupLayerGuildBossResult": {
+  "ext": "lua",
+  "bytes": 14784
+ },
+ "PopupLayerEventHeroCardMatch_Main": {
+  "ext": "lua",
+  "bytes": 37932
+ },
+ "DebugViewerLogList": {
+  "ext": "lua",
+  "bytes": 4652
+ },
+ "PopupLayerMainSeasonArenaStarInfo": {
+  "ext": "lua",
+  "bytes": 2604
+ },
+ "PopupLayerEventPetMemoryReward": {
+  "ext": "lua",
+  "bytes": 4652
+ },
+ "PopupRankingReward": {
+  "ext": "lua",
+  "bytes": 7936
+ },
+ "PopupLayerMainStageReward": {
+  "ext": "lua",
+  "bytes": 28864
+ },
+ "PopupLayerArtifact_Fusion": {
+  "ext": "lua",
+  "bytes": 2412
+ },
+ "DebugViewerSetting": {
+  "ext": "lua",
+  "bytes": 16320
+ },
+ "protoc": {
+  "ext": "lua",
+  "bytes": 51288
+ },
+ "PopupLayerMissionShopExchange": {
+  "ext": "lua",
+  "bytes": 12952
+ },
+ "ActivityDataMgr": {
+  "ext": "lua",
+  "bytes": 22700
+ },
+ "PopupLayerEventSelectBattle": {
+  "ext": "lua",
+  "bytes": 7916
+ },
+ "PopupLayerGuildWarJoin": {
+  "ext": "lua",
+  "bytes": 17344
+ },
+ "PopupLayerEventQuiz": {
+  "ext": "lua",
+  "bytes": 17688
+ },
+ "PopupLayerGuildMemberBattle": {
+  "ext": "lua",
+  "bytes": 8536
+ },
+ "PopupLayerMainSeasonArena": {
+  "ext": "lua",
+  "bytes": 51564
+ },
+ "PopupLayerAccountLevelup": {
+  "ext": "lua",
+  "bytes": 2776
+ },
+ "DebugCsTool_NewItemEquipment": {
+  "ext": "lua",
+  "bytes": 18136
+ },
+ "PopupLayerEventCaveSpecialBoss_Main": {
+  "ext": "lua",
+  "bytes": 8640
+ },
+ "PopupLayerWorldEndlessDungeonSetting": {
+  "ext": "lua",
+  "bytes": 8704
+ },
+ "DebugTutorialReset": {
+  "ext": "lua",
+  "bytes": 2688
+ },
+ "DebugCsTool_NewItemRune": {
+  "ext": "lua",
+  "bytes": 13056
+ },
+ "config": {
+  "ext": "lua",
+  "bytes": 2712
+ },
+ "DebugCsTool_ChangeData": {
+  "ext": "lua",
+  "bytes": 23256
+ },
+ "PopupLayerGuildCreate": {
+  "ext": "lua",
+  "bytes": 17432
+ },
+ "PopupLayerEventArena": {
+  "ext": "lua",
+  "bytes": 8512
+ },
+ "PopupLayerEventSelectBattleResult": {
+  "ext": "lua",
+  "bytes": 7960
+ },
+ "PopupLayerEventPetMemory_Main": {
+  "ext": "lua",
+  "bytes": 28120
+ },
+ "PopupLayerEventTreasureHuntReward": {
+  "ext": "lua",
+  "bytes": 3520
+ },
+ "PopupLayerEventDoubleDice": {
+  "ext": "lua",
+  "bytes": 6744
+ },
+ "DebugBackgroundChange": {
+  "ext": "lua",
+  "bytes": 2560
+ },
+ "PopupLayerEventNoticeOperation": {
+  "ext": "lua",
+  "bytes": 2072
+ },
+ "PopupItemArmorReforgingChangeOption": {
+  "ext": "lua",
+  "bytes": 11840
+ },
+ "PopupItemArmorCaution": {
+  "ext": "lua",
+  "bytes": 2328
+ },
+ "PopupLayerWorldCaveDungeonExplorationAuto": {
+  "ext": "lua",
+  "bytes": 17176
+ },
+ "PopupLayerWorldTileEntry": {
+  "ext": "lua",
+  "bytes": 27564
+ },
+ "PopupLayerWorldTileBuffCard": {
+  "ext": "lua",
+  "bytes": 640
+ },
+ "PopupLayerWorldArenaMatch_Start": {
+  "ext": "lua",
+  "bytes": 14808
+ },
+ "PopupItemArmorReset": {
+  "ext": "lua",
+  "bytes": 23084
+ },
+ "PopupItemArtifactSwap": {
+  "ext": "lua",
+  "bytes": 9324
+ },
+ "PopupLayerEventDiceBoard": {
+  "ext": "lua",
+  "bytes": 8236
+ },
+ "PopupItemArmor": {
+  "ext": "lua",
+  "bytes": 28224
+ },
+ "PopupLayerWorldDimensionSweep": {
+  "ext": "lua",
+  "bytes": 7040
+ },
+ "LuaModel": {
+  "ext": "lua",
+  "bytes": 37312
+ },
+ "PopupLayerEventLuckyPuzzle": {
+  "ext": "lua",
+  "bytes": 7448
+ },
+ "PopupLayerGuildIconChange": {
+  "ext": "lua",
+  "bytes": 4716
+ },
+ "PopupLayerEventChampionArena_Main": {
+  "ext": "lua",
+  "bytes": 11116
+ },
+ "PopupLayerArtifact": {
+  "ext": "lua",
+  "bytes": 4140
+ },
+ "PopupPreview": {
+  "ext": "lua",
+  "bytes": 8320
+ },
+ "PopupLayerGuildInfoOther": {
+  "ext": "lua",
+  "bytes": 9836
+ },
+ "PopupLayerEventSpecialBossBuffCardGet": {
+  "ext": "lua",
+  "bytes": 6188
+ },
+ "config_data_pet": {
+  "ext": "lua",
+  "bytes": 3244
+ },
+ "PopupLayerMainInventory": {
+  "ext": "lua",
+  "bytes": 8620
+ },
+ "PopupLayerEventCaveBoss": {
+  "ext": "lua",
+  "bytes": 8556
+ },
+ "PopupLayerWorldEndlessRanking": {
+  "ext": "lua",
+  "bytes": 24728
+ },
+ "PopupHeroNew": {
+  "ext": "lua",
+  "bytes": 16492
+ },
+ "DebugViewerSecretSanctuaryBuff": {
+  "ext": "lua",
+  "bytes": 2200
+ },
+ "DebugViewerNewBuffActionMapping": {
+  "ext": "lua",
+  "bytes": 4460
+ },
+ "PopupLayerEventDivineRune_Main": {
+  "ext": "lua",
+  "bytes": 9600
+ },
+ "PopupLayerShopInfo": {
+  "ext": "lua",
+  "bytes": 856
+ },
+ "PopupItemArtifact": {
+  "ext": "lua",
+  "bytes": 22080
+ },
+ "DebugCsTool_BattleAncestor": {
+  "ext": "lua",
+  "bytes": 4076
+ },
+ "PopupLayerMainSeasonBoss": {
+  "ext": "lua",
+  "bytes": 15212
+ },
+ "PopupRanking": {
+  "ext": "lua",
+  "bytes": 27288
+ },
+ "config_function_ui": {
+  "ext": "lua",
+  "bytes": 87384
+ },
+ "DebugCsTool_BattleSecretSanctuary": {
+  "ext": "lua",
+  "bytes": 4480
+ },
+ "PopupLayerWorldEndlessGimmickInfo": {
+  "ext": "lua",
+  "bytes": 9664
+ },
+ "DebugCsArenaScore": {
+  "ext": "lua",
+  "bytes": 2176
+ },
+ "PopupLayerWorldDimensionEntry": {
+  "ext": "lua",
+  "bytes": 28780
+ },
+ "PopupLayerMissionForgeFusionResult": {
+  "ext": "lua",
+  "bytes": 11224
+ },
+ "PopupLayerHeroFusion": {
+  "ext": "lua",
+  "bytes": 29696
+ },
+ "DebugCsHeroEdit": {
+  "ext": "lua",
+  "bytes": 5292
+ },
+ "PopupLayerMainNotice": {
+  "ext": "lua",
+  "bytes": 11672
+ },
+ "PopupLayerEventPackageContents": {
+  "ext": "lua",
+  "bytes": 18796
+ },
+ "LuaDebug": {
+  "ext": "lua",
+  "bytes": 56728
+ },
+ "PopupReward": {
+  "ext": "lua",
+  "bytes": 23192
+ },
+ "PopupItemArtifactEnhance": {
+  "ext": "lua",
+  "bytes": 25432
+ },
+ "PopupLayerWorldAncestor": {
+  "ext": "lua",
+  "bytes": 18520
+ },
+ "DebugSetChapterMissionDate": {
+  "ext": "lua",
+  "bytes": 5036
+ },
+ "DebugConfig": {
+  "ext": "lua",
+  "bytes": 30572
+ },
+ "PopupLayerMainEventAttendanceReward": {
+  "ext": "lua",
+  "bytes": 14208
+ },
+ "PopupLayerGuildRaid": {
+  "ext": "lua",
+  "bytes": 49984
+ },
+ "PopupLayerEventDiceBoardJoker": {
+  "ext": "lua",
+  "bytes": 1816
+ },
+ "PopupLayerMainQuest": {
+  "ext": "lua",
+  "bytes": 4672
+ },
+ "DebugViewerExternal": {
+  "ext": "lua",
+  "bytes": 8428
+ },
+ "PopupLayerRangking": {
+  "ext": "lua",
+  "bytes": 7168
+ },
+ "PopupPurchase": {
+  "ext": "lua",
+  "bytes": 14316
+ },
+ "PopupBossSkill": {
+  "ext": "lua",
+  "bytes": 8384
+ },
+ "PopupLayerLimitGacha": {
+  "ext": "lua",
+  "bytes": 8000
+ },
+ "PopupLayerWorldEndlessResult": {
+  "ext": "lua",
+  "bytes": 7192
+ },
+ "PopupLayerGuildJoin": {
+  "ext": "lua",
+  "bytes": 6080
+ },
+ "PopupLayerNpcSkin": {
+  "ext": "lua",
+  "bytes": 18496
+ },
+ "PopupLayerGuildFilter": {
+  "ext": "lua",
+  "bytes": 8472
+ },
+ "PopupLayerHeroEngraving": {
+  "ext": "lua",
+  "bytes": 15788
+ },
+ "PopupLayerHeroRelic": {
+  "ext": "lua",
+  "bytes": 2924
+ },
+ "PopupLayerWorldCaveDungeonSpecialInfo": {
+  "ext": "lua",
+  "bytes": 4248
+ },
+ "PopupLayerShopSanctumPass": {
+  "ext": "lua",
+  "bytes": 10476
+ },
+ "PopupLayerEventSpecialBoss_Main": {
+  "ext": "lua",
+  "bytes": 22208
+ },
+ "PopupLayerWorldCaveDungeonSrage": {
+  "ext": "lua",
+  "bytes": 72684
+ },
+ "PopupLayerShop": {
+  "ext": "lua",
+  "bytes": 175576
+ },
+ "PopupLayerGuildMemberBattleResult": {
+  "ext": "lua",
+  "bytes": 6700
+ },
+ "PopupLayerMainInvetoryFilter": {
+  "ext": "lua",
+  "bytes": 32512
+ },
+ "DebugViewerChangeStat": {
+  "ext": "lua",
+  "bytes": 7788
+ },
+ "PopupLayerEventDiceBoard_Board": {
+  "ext": "lua",
+  "bytes": 40364
+ },
+ "PopupHeroStatDetail": {
+  "ext": "lua",
+  "bytes": 3392
+ },
+ "PopupHelp": {
+  "ext": "lua",
+  "bytes": 1560
+ },
+ "PopupLayerEventChampionArena": {
+  "ext": "lua",
+  "bytes": 16128
+ },
+ "PopupHeroOvercomeConfirm": {
+  "ext": "lua",
+  "bytes": 6104
+ },
+ "PopupItemArmorDisarm": {
+  "ext": "lua",
+  "bytes": 5952
+ },
+ "LayerBattleForceInfo": {
+  "ext": "lua",
+  "bytes": 20032
+ },
+ "PopupLayerMainReward": {
+  "ext": "lua",
+  "bytes": 15616
+ },
+ "PopupLayerNpcHeritage": {
+  "ext": "lua",
+  "bytes": 10412
+ },
+ "PopupLayerWorldTileUseItem": {
+  "ext": "lua",
+  "bytes": 10156
+ },
+ "LayerMain": {
+  "ext": "lua",
+  "bytes": 39916
+ },
+ "PopupLayerMainBattle": {
+  "ext": "lua",
+  "bytes": 45420
+ },
+ "PopupLayerEventPowerBoost": {
+  "ext": "lua",
+  "bytes": 13184
+ },
+ "PopupLayerWorldArenaMain": {
+  "ext": "lua",
+  "bytes": 28952
+ },
+ "PopupLayerMainSeasonTask": {
+  "ext": "lua",
+  "bytes": 7552
+ },
+ "PopupLayerBuffCardList": {
+  "ext": "lua",
+  "bytes": 6316
+ },
+ "PopupItemUse": {
+  "ext": "lua",
+  "bytes": 21248
+ },
+ "PopupLayerMainSeasonBossReward": {
+  "ext": "lua",
+  "bytes": 4480
+ },
+ "DebugCsTool_EditHero": {
+  "ext": "lua",
+  "bytes": 8344
+ },
+ "PopupLayerEventCaveBoss_Wanted": {
+  "ext": "lua",
+  "bytes": 2752
+ },
+ "PopupLayerWorldEndlessDungeonInfo": {
+  "ext": "lua",
+  "bytes": 10028
+ },
+ "config_data_arena": {
+  "ext": "lua",
+  "bytes": 19200
+ },
+ "PopupCommon": {
+  "ext": "lua",
+  "bytes": 30616
+ },
+ "PopupLayerMainSeasonShop": {
+  "ext": "lua",
+  "bytes": 12056
+ },
+ "DebugCsEditorItemDetailReward": {
+  "ext": "lua",
+  "bytes": 7704
+ },
+ "PopupLayerWorldTile": {
+  "ext": "lua",
+  "bytes": 67180
+ },
+ "PopupLayerNpcHeritageBookInfo": {
+  "ext": "lua",
+  "bytes": 9216
+ },
+ "PopupItemArmorReforgingChangeResult": {
+  "ext": "lua",
+  "bytes": 11072
+ },
+ "PopupLayerEventLoginPass": {
+  "ext": "lua",
+  "bytes": 14572
+ },
+ "mobdebug": {
+  "ext": "lua",
+  "bytes": 99840
+ },
+ "PopupLayerWorldEndless": {
+  "ext": "lua",
+  "bytes": 53312
+ },
+ "PopupLayerWorldTileDetailReward": {
+  "ext": "lua",
+  "bytes": 26412
+ },
+ "PopupLayerGuildInfo": {
+  "ext": "lua",
+  "bytes": 23232
+ },
+ "PopupTest": {
+  "ext": "lua",
+  "bytes": 2176
+ },
+ "LuaMgr": {
+  "ext": "lua",
+  "bytes": 25152
+ },
+ "PopupContentTitle": {
+  "ext": "lua",
+  "bytes": 2520
+ },
+ "PopupLayerGuildMemberEdit": {
+  "ext": "lua",
+  "bytes": 7660
+ },
+ "PopupLayerWorldCaveDungeon": {
+  "ext": "lua",
+  "bytes": 53888
+ },
+ "PopupUserPortraitChange": {
+  "ext": "lua",
+  "bytes": 13568
+ },
+ "PopupLayerEventHeroCardMatchReward": {
+  "ext": "lua",
+  "bytes": 2860
+ },
+ "PopupLayerMainSeasonBoardSelect": {
+  "ext": "lua",
+  "bytes": 22208
+ },
+ "PopupUserNickname": {
+  "ext": "lua",
+  "bytes": 4696
+ },
+ "PopupLayerEventTreasureChest_Gacha": {
+  "ext": "lua",
+  "bytes": 8152
+ },
+ "PopupLayerWorldEndlessPass": {
+  "ext": "lua",
+  "bytes": 16512
+ },
+ "LayerHero": {
+  "ext": "lua",
+  "bytes": 16960
+ },
+ "DebugViewerHero": {
+  "ext": "lua",
+  "bytes": 66520
+ },
+ "PopupLayerMainBattleSeason": {
+  "ext": "lua",
+  "bytes": 16428
+ },
+ "DebugViewerHeroDamage": {
+  "ext": "lua",
+  "bytes": 33388
+ },
+ "PopupSelect": {
+  "ext": "lua",
+  "bytes": 24428
+ },
+ "PopupLayerEventRankingReward": {
+  "ext": "lua",
+  "bytes": 12864
+ },
+ "DebugViewerPresetRune": {
+  "ext": "lua",
+  "bytes": 14444
+ },
+ "PopupLayerHeroLinkHeroList": {
+  "ext": "lua",
+  "bytes": 7084
+ },
+ "DebugCsTool_PopupPacks": {
+  "ext": "lua",
+  "bytes": 4204
+ },
+ "DebugViewerMonopoly": {
+  "ext": "lua",
+  "bytes": 7896
+ },
+ "DebugViewerNeutralSkill": {
+  "ext": "lua",
+  "bytes": 7724
+ },
+ "LayerUserEquipInfo": {
+  "ext": "lua",
+  "bytes": 18796
+ },
+ "PopupLayerMainServerChoose": {
+  "ext": "lua",
+  "bytes": 11500
+ },
+ "PopupTimeReward": {
+  "ext": "lua",
+  "bytes": 9176
+ },
+ "PopupLayerEvent_Packs": {
+  "ext": "lua",
+  "bytes": 18072
+ },
+ "config_value": {
+  "ext": "lua",
+  "bytes": 14828
+ },
+ "PopupLayerGuildWarTeamSetting": {
+  "ext": "lua",
+  "bytes": 19288
+ },
+ "PopupLayerEventCaveSpecialBoss": {
+  "ext": "lua",
+  "bytes": 8664
+ },
+ "dkjson": {
+  "ext": "lua",
+  "bytes": 29912
+ },
+ "PopupLayerMainBattleSeasonResult": {
+  "ext": "lua",
+  "bytes": 17324
+ },
+ "LuaUtil": {
+  "ext": "lua",
+  "bytes": 7512
+ },
+ "PopupItemRune": {
+  "ext": "lua",
+  "bytes": 15276
+ },
+ "PopupDescription": {
+  "ext": "lua",
+  "bytes": 2752
+ },
+ "common": {
+  "ext": "lua",
+  "bytes": 7424
+ },
+ "DebugCsTool_BattleDimensionRift": {
+  "ext": "lua",
+  "bytes": 4652
+ },
+ "PopupLayerEventDivineRune": {
+  "ext": "lua",
+  "bytes": 8236
+ },
+ "DebugCsTool_BattleSeasonChapter": {
+  "ext": "lua",
+  "bytes": 8236
+ },
+ "PopupLayerMainSeasonBoardFusionAuto": {
+  "ext": "lua",
+  "bytes": 11180
+ },
+ "PopupLayerEventSelectBattle_Main": {
+  "ext": "lua",
+  "bytes": 23000
+ },
+ "DebugViewerTGAList": {
+  "ext": "lua",
+  "bytes": 12460
+ },
+ "PopupLayerMainSeasonInfo": {
+  "ext": "lua",
+  "bytes": 11328
+ },
+ "PopupLayerEventSpecialBossReward": {
+  "ext": "lua",
+  "bytes": 2008
+ },
+ "PopupLayerEventDoubleDice_Board": {
+  "ext": "lua",
+  "bytes": 46572
+ },
+ "DebugCsTool_EditEventMileage": {
+  "ext": "lua",
+  "bytes": 1708
+ },
+ "PopupViewerPause": {
+  "ext": "lua",
+  "bytes": 5056
+ },
+ "DebugCsTool_BattleAbyssCave": {
+  "ext": "lua",
+  "bytes": 12268
+ },
+ "PopupLayerGuildRaidDungeonInfo": {
+  "ext": "lua",
+  "bytes": 22060
+ },
+ "config_data_hero": {
+  "ext": "lua",
+  "bytes": 30508
+ },
+ "PopupLayerNpcHeritageStatDetail": {
+  "ext": "lua",
+  "bytes": 7404
+ },
+ "DebugCsTool_NewCharacter": {
+  "ext": "lua",
+  "bytes": 11712
+ },
+ "PopupContentGuide": {
+  "ext": "lua",
+  "bytes": 4780
+ },
+ "LayerUiBottom": {
+  "ext": "lua",
+  "bytes": 6016
+ },
+ "PopupLayerMissionForge": {
+  "ext": "lua",
+  "bytes": 24152
+ },
+ "EventActDataMgr": {
+  "ext": "lua",
+  "bytes": 68480
+ },
+ "PopupLayerEventUserChapterMission": {
+  "ext": "lua",
+  "bytes": 20524
+ },
+ "luaunit": {
+  "ext": "lua",
+  "bytes": 142828
+ },
+ "PopupLayerWorldArenaSeason_Start": {
+  "ext": "lua",
+  "bytes": 2368
+ },
+ "PopupLayerArtifact_Main": {
+  "ext": "lua",
+  "bytes": 2988
+ },
+ "PopupLayerWorldArenaMatchHistory": {
+  "ext": "lua",
+  "bytes": 59904
+ },
+ "PopupLayerMainMailDetail": {
+  "ext": "lua",
+  "bytes": 7468
+ },
+ "PopupChat": {
+  "ext": "lua",
+  "bytes": 15788
+ },
+ "PopupLayerHeroSoulChainSeason": {
+  "ext": "lua",
+  "bytes": 7788
+ },
+ "PopupLayerEventGemConsume": {
+  "ext": "lua",
+  "bytes": 13164
+ },
+ "PopupLayerMainEventComebackReward": {
+  "ext": "lua",
+  "bytes": 1688
+ },
+ "PopupLayerEventNewHeroInfo": {
+  "ext": "lua",
+  "bytes": 13336
+ },
+ "PopupLayerWorldCaveDungeonExploration": {
+  "ext": "lua",
+  "bytes": 21248
+ },
+ "PopupLayerEventChampionArena_HallOfFame": {
+  "ext": "lua",
+  "bytes": 9068
+ },
+ "PopupLayerEventMimicCatch_Board": {
+  "ext": "lua",
+  "bytes": 32300
+ },
+ "DebugAccountChange": {
+  "ext": "lua",
+  "bytes": 5760
+ },
+ "PopupLayerEventEpicRecruit": {
+  "ext": "lua",
+  "bytes": 12864
+ },
+ "PopupLayerHeroSoulChain": {
+  "ext": "lua",
+  "bytes": 38400
+ },
+ "PopupLayerEventNewSkinInfo": {
+  "ext": "lua",
+  "bytes": 5484
+ },
+ "PopupItemRuneOptionList": {
+  "ext": "lua",
+  "bytes": 6464
+ },
+ "PopupLayerArtifactBook": {
+  "ext": "lua",
+  "bytes": 3544
+ },
+ "LayerBattleReady": {
+  "ext": "lua",
+  "bytes": 235904
+ },
+ "DebugSetComeback": {
+  "ext": "lua",
+  "bytes": 2200
+ },
+ "PopupLayerEvent_Mission": {
+  "ext": "lua",
+  "bytes": 6700
+ },
+ "DebugCsTool_EditRuneOptionList": {
+  "ext": "lua",
+  "bytes": 5336
+ },
+ "PopupLayerGuildWarSwap": {
+  "ext": "lua",
+  "bytes": 13888
+ },
+ "PopupLayerEvent_Ranking": {
+  "ext": "lua",
+  "bytes": 14616
+ },
+ "PopupItemRuneOption": {
+  "ext": "lua",
+  "bytes": 38656
+ },
+ "PopupLayerWorldArenaChampionRanking": {
+  "ext": "lua",
+  "bytes": 9176
+ },
+ "DebugViewerHeroMarking": {
+  "ext": "lua",
+  "bytes": 17836
+ },
+ "PopupLayerEventPetMemory": {
+  "ext": "lua",
+  "bytes": 8192
+ },
+ "PopupRecommend": {
+  "ext": "lua",
+  "bytes": 10968
+ },
+ "PopupLayerWorldAdvancedArena": {
+  "ext": "lua",
+  "bytes": 62976
+ },
+ "LayerMenuSelect": {
+  "ext": "lua",
+  "bytes": 15360
+ },
+ "PopupLayerWorldCaveDungeonExplorationDetail": {
+  "ext": "lua",
+  "bytes": 24556
+ },
+ "PopupLayerWorldCaveDungeonShop": {
+  "ext": "lua",
+  "bytes": 13848
+ },
+ "csv": {
+  "ext": "lua",
+  "bytes": 20504
+ },
+ "serpent": {
+  "ext": "lua",
+  "bytes": 11584
+ },
+ "PopupLayerBattleTeamSetting": {
+  "ext": "lua",
+  "bytes": 14188
+ },
+ "PopupItemArmorReforging": {
+  "ext": "lua",
+  "bytes": 18412
+ },
+ "PopupLayerGuildRaidBossBuff": {
+  "ext": "lua",
+  "bytes": 4908
+ },
+ "PopupLayerEventTreasureHunt": {
+  "ext": "lua",
+  "bytes": 9772
+ },
+ "PopupLayerEventMonthPackage": {
+  "ext": "lua",
+  "bytes": 11820
+ },
+ "DebugCsTool_BattleLog": {
+  "ext": "lua",
+  "bytes": 2496
+ },
+ "PopupUserTitle": {
+  "ext": "lua",
+  "bytes": 13400
+ },
+ "PopupLayerArtifact_Book": {
+  "ext": "lua",
+  "bytes": 2072
+ },
+ "PopupItemArmorTranscend": {
+  "ext": "lua",
+  "bytes": 29484
+ },
+ "PopupLayerWorldArenaChampionSupport": {
+  "ext": "lua",
+  "bytes": 39488
+ },
+ "PopupLayerHeroDecompose": {
+  "ext": "lua",
+  "bytes": 41880
+ },
+ "PopupLayerHeroGachaWish": {
+  "ext": "lua",
+  "bytes": 11648
+ },
+ "PopupLayerGuildWarMatch": {
+  "ext": "lua",
+  "bytes": 28760
+ },
+ "PopupLayerMissionRune": {
+  "ext": "lua",
+  "bytes": 7128
+ },
+ "PopupLayerMainSeasonArenaResult": {
+  "ext": "lua",
+  "bytes": 14828
+ },
+ "PopupLayerGuildBoss": {
+  "ext": "lua",
+  "bytes": 35968
+ },
+ "PopupLayerEventPackage": {
+  "ext": "lua",
+  "bytes": 2752
+ },
+ "PopupLayerMainSeasonBoardItemInfo": {
+  "ext": "lua",
+  "bytes": 3840
+ },
+ "PopupLayerWorldArenaChampion": {
+  "ext": "lua",
+  "bytes": 44204
+ },
+ "DebugViewerDecryptLog": {
+  "ext": "lua",
+  "bytes": 2752
+ },
+ "PopupLayerEventList": {
+  "ext": "lua",
+  "bytes": 33068
+ },
+ "PopupLayerMainEventLimmited": {
+  "ext": "lua",
+  "bytes": 13932
+ },
+ "PopupLayerEventSlotTactics_Main": {
+  "ext": "lua",
+  "bytes": 15424
+ },
+ "PopupLayerEventTreasureChest": {
+  "ext": "lua",
+  "bytes": 12780
+ },
+ "PopupLayerWorldTileDetail": {
+  "ext": "lua",
+  "bytes": 27564
+ },
+ "PopupLayerShopFirstPurchase": {
+  "ext": "lua",
+  "bytes": 7448
+ },
+ "PopupLayerWorldArenaChampionBattlefeildChoose": {
+  "ext": "lua",
+  "bytes": 5272
+ },
+ "PopupLayerMainBattleSeasonSweep": {
+  "ext": "lua",
+  "bytes": 5356
+ },
+ "DebugViewerNewBattle": {
+  "ext": "lua",
+  "bytes": 284184
+ },
+ "PopupItemRuneEnhance": {
+  "ext": "lua",
+  "bytes": 24600
+ }
+}

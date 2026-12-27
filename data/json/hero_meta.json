@@ -1,0 +1,520 @@
+{
+ "30101": {
+  "name": "Thomas",
+  "tribe_csv": 100000,
+  "tribe_fan": null
+ },
+ "30102": {
+  "name": "Ann",
+  "tribe_csv": 100000,
+  "tribe_fan": null
+ },
+ "30201": {
+  "name": "Nok",
+  "tribe_csv": 10000,
+  "tribe_fan": null
+ },
+ "30202": {
+  "name": "Basham",
+  "tribe_csv": 10000,
+  "tribe_fan": null
+ },
+ "30301": {
+  "name": "Marty",
+  "tribe_csv": 1000,
+  "tribe_fan": null
+ },
+ "30302": {
+  "name": "Pico",
+  "tribe_csv": 1000,
+  "tribe_fan": null
+ },
+ "30401": {
+  "name": "Gilda",
+  "tribe_csv": 100,
+  "tribe_fan": null
+ },
+ "30402": {
+  "name": "Goda",
+  "tribe_csv": 100,
+  "tribe_fan": null
+ },
+ "40101": {
+  "name": "Aron",
+  "tribe_csv": 100000,
+  "tribe_fan": null
+ },
+ "40102": {
+  "name": "Kate",
+  "tribe_csv": 100000,
+  "tribe_fan": null
+ },
+ "40103": {
+  "name": "Denver",
+  "tribe_csv": 100000,
+  "tribe_fan": null
+ },
+ "40201": {
+  "name": "Bakra",
+  "tribe_csv": 10000,
+  "tribe_fan": null
+ },
+ "40202": {
+  "name": "Asjek",
+  "tribe_csv": 10000,
+  "tribe_fan": null
+ },
+ "40203": {
+  "name": "Ravi",
+  "tribe_csv": 10000,
+  "tribe_fan": null
+ },
+ "40301": {
+  "name": "Dudu",
+  "tribe_csv": 1000,
+  "tribe_fan": null
+ },
+ "40302": {
+  "name": "Navia",
+  "tribe_csv": 1000,
+  "tribe_fan": null
+ },
+ "40303": {
+  "name": "Crut",
+  "tribe_csv": 1000,
+  "tribe_fan": null
+ },
+ "40401": {
+  "name": "Declas",
+  "tribe_csv": 100,
+  "tribe_fan": null
+ },
+ "40402": {
+  "name": "Luke",
+  "tribe_csv": 100,
+  "tribe_fan": null
+ },
+ "40403": {
+  "name": "Mara",
+  "tribe_csv": 100,
+  "tribe_fan": null
+ },
+ "50101": {
+  "name": "Richelle",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50102": {
+  "name": "Milia",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50103": {
+  "name": "Odelia",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50104": {
+  "name": "Calix",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50105": {
+  "name": "Ken",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50106": {
+  "name": "Idina",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50107": {
+  "name": "Olga",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50108": {
+  "name": "Rakan",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50109": {
+  "name": "Adora",
+  "tribe_csv": 100000,
+  "tribe_fan": "human"
+ },
+ "50201": {
+  "name": "Lagou",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50202": {
+  "name": "Telfer",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50203": {
+  "name": "Naru",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50204": {
+  "name": "Sol",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50205": {
+  "name": "Paru",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50206": {
+  "name": "Kaion",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50207": {
+  "name": "Aruru",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50208": {
+  "name": "Dolucos",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50209": {
+  "name": "Jack",
+  "tribe_csv": 10000,
+  "tribe_fan": "horde"
+ },
+ "50301": {
+  "name": "Abala",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50302": {
+  "name": "Fiona",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50303": {
+  "name": "LuLu",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50304": {
+  "name": "Aolmond",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50305": {
+  "name": "Galan",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50306": {
+  "name": "Tania",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50307": {
+  "name": "Sander",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50308": {
+  "name": "Babu",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50309": {
+  "name": "CoCo",
+  "tribe_csv": 1000,
+  "tribe_fan": "elf"
+ },
+ "50401": {
+  "name": "Harfa",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50402": {
+  "name": "Void",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50403": {
+  "name": "Amanda",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50404": {
+  "name": "Zenon",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50405": {
+  "name": "Carmen",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50406": {
+  "name": "Dextor",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50407": {
+  "name": "Ash",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50408": {
+  "name": "Fleta",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50409": {
+  "name": "Ripper",
+  "tribe_csv": 100,
+  "tribe_fan": "undead"
+ },
+ "50501": {
+  "name": "Taros",
+  "tribe_csv": 10,
+  "tribe_fan": "light"
+ },
+ "50502": {
+  "name": "Solina",
+  "tribe_csv": 10,
+  "tribe_fan": "light"
+ },
+ "50503": {
+  "name": "Nuel",
+  "tribe_csv": 10,
+  "tribe_fan": "light"
+ },
+ "50504": {
+  "name": "Ulion",
+  "tribe_csv": 10,
+  "tribe_fan": "light"
+ },
+ "50505": {
+  "name": "Lena",
+  "tribe_csv": 10,
+  "tribe_fan": "light"
+ },
+ "50601": {
+  "name": "Zagrako",
+  "tribe_csv": 1,
+  "tribe_fan": "darkness"
+ },
+ "50602": {
+  "name": "Bahzam",
+  "tribe_csv": 1,
+  "tribe_fan": "darkness"
+ },
+ "50603": {
+  "name": "Lilith",
+  "tribe_csv": 1,
+  "tribe_fan": "darkness"
+ },
+ "50604": {
+  "name": "Benzel",
+  "tribe_csv": 1,
+  "tribe_fan": "darkness"
+ },
+ "50605": {
+  "name": "Zeke",
+  "tribe_csv": 1,
+  "tribe_fan": "darkness"
+ },
+ "801011": {
+  "name": "Infernus Adun",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "801021": {
+  "name": "Char_801021",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "801031": {
+  "name": "Char_801031",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "801041": {
+  "name": "Char_801041",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802011": {
+  "name": "Voider Zak",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802012": {
+  "name": "Char_802012",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802021": {
+  "name": "Char_802021",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802022": {
+  "name": "Char_802022",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802031": {
+  "name": "Char_802031",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802032": {
+  "name": "Char_802032",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802041": {
+  "name": "Char_802041",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802042": {
+  "name": "Char_802042",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803011": {
+  "name": "Blighter Zoltan",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803012": {
+  "name": "Decomposed Roots",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803021": {
+  "name": "Char_803021",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803022": {
+  "name": "Char_803022",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803031": {
+  "name": "Char_803031",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803032": {
+  "name": "Char_803032",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803041": {
+  "name": "Char_803041",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "803042": {
+  "name": "Char_803042",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "701001": {
+  "name": "Modan",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "701002": {
+  "name": "Maxim",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "701003": {
+  "name": "Sorokin",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "701004": {
+  "name": "Lefeb",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902011": {
+  "name": "Char_902011",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902012": {
+  "name": "Char_902012",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902021": {
+  "name": "Char_902021",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902022": {
+  "name": "Char_902022",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902031": {
+  "name": "Char_902031",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902032": {
+  "name": "Char_902032",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902041": {
+  "name": "Char_902041",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "902042": {
+  "name": "Char_902042",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "802091": {
+  "name": "Char_802091",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "700101": {
+  "name": "Mimic Purple",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "700102": {
+  "name": "Mimic Blue",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "700103": {
+  "name": "Mimic Red",
+  "tribe_csv": "",
+  "tribe_fan": null
+ },
+ "_tribe_legend": {
+  "1": "darkness",
+  "10": "light",
+  "100": "undead",
+  "1000": "elf",
+  "10000": "horde",
+  "100000": "human"
+ }
+}
