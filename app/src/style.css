@@ -122,6 +122,14 @@ main {
   flex-direction: column;
   gap: 10px;
 }
+.row-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0.75;
+}
 .formation-row {
   display: flex;
   justify-content: center;

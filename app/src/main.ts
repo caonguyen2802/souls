@@ -41,6 +41,7 @@ const ALLY_ROWS = [
 const ENEMY_ROWS = [...ALLY_ROWS].reverse();
 
 const HERO_SLOTS = 8;
+const DECK_MAX = 5; // 1 deck battle tối đa 5 hero + 1 pet (validate theo game)
 
 const slots: [SlotState[], SlotState[]] = [
   Array.from({ length: HERO_SLOTS }, emptySlot),
@@ -300,6 +301,11 @@ function renderFormation(team: 0 | 1): void {
   host.replaceChildren();
   const rows = team === 0 ? ALLY_ROWS : ENEMY_ROWS;
   rows.forEach((idxs, r) => {
+    const minPos = Math.min(...idxs) + 1;
+    const label = document.createElement("div");
+    label.className = "row-label";
+    label.textContent = minPos <= 3 ? "Front row" : minPos <= 5 ? "Middle" : "Back row";
+    host.append(label);
     const row = document.createElement("div");
     row.className = "formation-row";
     const petFirst = team === 1;
@@ -308,8 +314,8 @@ function renderFormation(team: 0 | 1): void {
     if (r === 1 && !petFirst) row.append(renderPetSlot(team));
     host.append(row);
   });
-  const filled = slots[team].filter((s) => s.mst != null).length;
-  counts[team].textContent = `${filled}/${HERO_SLOTS} heroes · ${pets[team] ? "1" : "0"}/1 pet`;
+  const filled = deckFilled(team);
+  counts[team].textContent = `${filled}/${DECK_MAX} heroes · ${pets[team] ? "1" : "0"}/1 pet`;
 }
 
 function renderAll(): void {
@@ -317,8 +323,24 @@ function renderAll(): void {
   renderFormation(1);
 }
 
+function deckFilled(team: 0 | 1): number {
+  return slots[team].filter((s) => s.mst != null).length;
+}
+
+let warnTimer: number | undefined;
+function deckWarn(msg: string): void {
+  errEl.textContent = msg;
+  errEl.classList.remove("hidden");
+  clearTimeout(warnTimer);
+  warnTimer = window.setTimeout(() => errEl.classList.add("hidden"), 2500);
+}
+
 function assignHero(team: 0 | 1, idx: number, h: HeroInfo): void {
   const s = slots[team][idx];
+  if (s.mst == null && deckFilled(team) >= DECK_MAX) {
+    deckWarn(`${team === 0 ? "Ally" : "Enemy"} deck is full — max ${DECK_MAX} heroes. Remove one first.`);
+    return;
+  }
   s.mst = h.mst;
   s.atk = h.atk;
   s.def = h.def;

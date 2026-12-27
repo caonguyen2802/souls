@@ -21,7 +21,10 @@ export interface SortEntry {
 }
 
 // ResortingList: sort desc theo speed; tie → −Position; tie tiếp → team weight
-export function resortingList(team0: Unit[], team1: Unit[]): SortEntry[] {
+// (rng?: exact tie xuyên team — speed VÀ pos giống nhau, vd mirror comp — coin flip theo
+// seed thay vì teamWeight: phe ưu tiên cố định tạo 100% win khi 2 đội identical,
+// bug mirror 28/12. Game thật hiếm tie này vì stats/eq khác nhau.)
+export function resortingList(team0: Unit[], team1: Unit[], rng?: () => number): SortEntry[] {
   const entries: SortEntry[] = [];
   const teams: Unit[][] = [team0, team1];
   for (let ti = 0; ti < 2; ti++) {
@@ -39,6 +42,7 @@ export function resortingList(team0: Unit[], team1: Unit[]): SortEntry[] {
   entries.sort((a, b) => {
     if (b.speedStat !== a.speedStat) return b.speedStat - a.speedStat;
     if (b.negPos !== a.negPos) return b.negPos - a.negPos;
+    if (a.team !== b.team && rng) return rng() < 0.5 ? -1 : 1;
     return a.teamWeight - b.teamWeight;
   });
   return entries;
@@ -90,7 +94,7 @@ export function playTurn(
   ctx: TurnContext,
   h: TurnHandlers,
 ): void {
-  const order = resortingList(team0, team1);
+  const order = resortingList(team0, team1, ctx.rng);
   for (const e of order) {
     const u = e.unit;
     if (u.hp <= 0) continue;
