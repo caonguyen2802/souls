@@ -2,12 +2,19 @@
 
 Dylib: `SoulsDamageV3` (log `[SoulsV3]`). Parser: `p1_parse.py`. Đích: `data/raw/<name>.<ext>` + `data/catalog.json`.
 
+**Bản P1b (28/12)** dump 2 nguồn trong 1 lần cài:
+1. Bundle CSV (như cũ): 25 file config trong `Data/Raw/{csv,lua}`
+2. **Runtime tables MỚI** (`rt-<TableName>`): bảng chỉ tồn tại trong memory game —
+   BattlePet* (pet stats theo level), Mastery/HeroMastery, ExclusiveEquipment*, ItemEquipment*,
+   CharacterGradeUp, EngravingMaxLevel... Format JSONL mỗi dòng 1 row: `{"k1":..,"k2":..,"num":{...},"str":{...}}`.
+   Đợi DataMgr nạp xong mới dump (retry 3s × 40) — app phải mở đúng 3 phút.
+
 ## Flow 1 lần cài
 
 1. Build: `cd /Users/NguyenCao/Desktop/souls_dump/src_3.4 && bash build.sh` → `SoulsDamageV3.3.dylib`
 2. TRƯỚC khi mở app: `nohup idevicesyslog >> /tmp/sd_full_p1.log 2>&1 &` (capture phải chạy TRƯỚC launch — dump bắn ở launch+12s)
-3. Kill app hẳn (swipe away) → cài dylib theo quy trình cũ → mở app → đợi 2–3 phút (dump ~40 file nhịp 60ms + thời gian decrypt)
-4. Kiểm tra log: `grep -c "P1B|" /tmp/sd_full_p1.log` và `grep "P1GO\|P1DONE\|P1ERR" /tmp/sd_full_p1.log | tail -20`
+3. Kill app hẳn (swipe away) → cài dylib theo quy trình cũ → mở app → **đợi đủ 3 phút** (bundle ~30s + runtime tables chờ DataMgr + pacing)
+4. Kiểm tra log: `grep -c "P1B|" /tmp/sd_full_p1.log` và `grep "P1GO\|P1DONE\|P1ERR\|P1RT" /tmp/sd_full_p1.log | tail -25`
 
 ## Parse
 
@@ -31,17 +38,21 @@ Log idevicesyslog có prefix syslog trước `[SoulsV3]` — parser search rfind
 - `sdP1` — tắt/bật toàn bộ dump (default ON)
 - `sdP1Lang` — Language + LanguageSkillDesc (default ON)
 - `sdP1Lua` — config_data_item + config_function .lua (default ON)
+- `sdP1RT` — runtime tables rt-* (default ON)
 
 ## Tag reference
 
 | Tag | Dạng | Ý nghĩa |
 |---|---|---|
-| `P1LS` | `P1LS\|ext\|name\|bytes` | catalog 1 file |
+| `P1LS` | `P1LS\|ext\|name\|bytes` | catalog 1 file bundle |
 | `P1GO` | `P1GO\|files=N` | bắt đầu dump |
 | `P1F` | `P1F\|name\|len=u` | độ dài sau unescape của 1 file |
-| `P1B` | `P1B\|name\|i/n\|chunk` | 1 chunk nội dung (escape `\` và `\n`) |
+| `P1B` | `P1B\|name\|i/n\|chunk` | 1 chunk nội dung (escape `\` và `\n`) — name `rt-*` = runtime table |
 | `P1ERR` | `P1ERR\|name\|reason` | lỗi 1 file |
-| `P1DONE` | `P1DONE\|files=N` | kết thúc dump |
+| `P1RTWAIT` | `P1RTWAIT\|n` | đang chờ DataMgr nạp (mỗi 10 lần retry) |
+| `P1RTSKIP`/`P1RTFAIL` | tag đơn | RT tắt / DataMgr không sẵn sàng sau 40×3s |
+| `RTLS` | `RTLS\|name\|rows` | catalog 1 runtime table (tên + số row) |
+| `P1DONE` | `P1DONE\|files=N` | kết thúc dump (N gồm cả rt-*) |
 
 ## Đích tiếp (sau parse OK)
 
