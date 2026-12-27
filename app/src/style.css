@@ -22,6 +22,8 @@
 
 * { box-sizing: border-box; }
 
+.hidden { display: none; }
+
 html { color-scheme: dark; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,6 +151,43 @@ main {
   background: linear-gradient(180deg, transparent, rgba(246, 200, 95, 0.33), transparent);
 }
 
+/* --- sidebar picker: luôn mở bên phải arena --- */
+.sidebar {
+  flex: 0 0 320px;
+  width: 320px;
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 140px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.side-tab {
+  padding: 9px 0;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur) ease, border-color var(--dur) ease;
+}
+.side-tab:hover { color: var(--text); }
+.side-tab.active { color: var(--gold); border-color: var(--gold); }
+.side-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
 /* --- hex slot --- */
 .slot {
   position: relative;
@@ -177,6 +216,7 @@ main {
 .hex { transition: filter var(--dur) ease, transform var(--dur) ease; }
 .hex:active { transform: scale(0.96); }
 .hex.filled { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--tc, var(--line)) 55%, transparent)); }
+.slot-selected .hex { filter: drop-shadow(0 0 2px var(--gold)) drop-shadow(0 0 5px var(--gold)); }
 .hex:hover .slot-face::after,
 .hex:focus-visible .slot-face::after {
   content: "";
@@ -331,17 +371,14 @@ main {
 .stat input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .stat input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
-/* --- controls --- */
+/* --- controls: cuối sidebar --- */
 .controls {
-  flex: 0 0 280px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 .count-label {
   display: flex;
@@ -404,42 +441,9 @@ main {
   font-size: 12px;
 }
 
-/* --- picker modal --- */
-.picker {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 8, 14, 0.75);
-  display: grid;
-  place-items: center;
-  z-index: 50;
-}
-.picker.hidden { display: none; }
-.picker-box {
-  width: min(560px, calc(100vw - 32px));
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 82vh;
-}
-.picker-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.picker-head h3 { margin: 0; font-size: 15px; }
-#picker-close {
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 16px;
-  cursor: pointer;
-}
-#picker-close:hover { color: var(--text); }
+/* --- sidebar search + list --- */
 #picker-search {
+  width: 100%;
   background: var(--panel2);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -468,6 +472,7 @@ main {
 
 .pick-list {
   overflow-y: auto;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -490,11 +495,6 @@ main {
 }
 .pick-row:hover { background: var(--panel2); }
 .pick-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-#picker-close {
-  width: 32px;
-  height: 32px;
-}
-#picker-close:focus-visible { outline: 2px solid var(--gold); }
 .hex:focus-visible { outline: none; }
 .hex:focus-visible .slot-face::after { opacity: 1; }
 .pick-thumb {
@@ -526,11 +526,12 @@ main {
 /* --- responsive --- */
 @media (max-width: 1180px) {
   :root { --slot-width: 108px; }
-  .controls { flex-basis: 250px; }
+  .sidebar { flex-basis: 280px; width: 280px; }
 }
 @media (max-width: 980px) {
   main { flex-direction: column; align-items: stretch; }
-  .controls { flex-basis: auto; }
+  .sidebar { position: static; flex-basis: auto; width: 100%; max-height: none; }
+  .pick-list { max-height: 340px; }
   .formations { flex-direction: column; }
   .battle-divider { flex-direction: row; margin: 6px 24px; }
   .battle-divider span { width: auto; height: 1px; min-height: 0; flex: 1; background: linear-gradient(90deg, transparent, rgba(246, 200, 95, 0.33), transparent); }

@@ -37,32 +37,30 @@
           </section>
         </div>
       </div>
-      <aside class="controls">
-        <label class="count-label">
-          Battles
-          <select id="sim-count">
-            <option value="500">500</option>
-            <option value="1000" selected>1000</option>
-            <option value="5000">5000</option>
-          </select>
-        </label>
-        <button id="sim-btn" type="button">SIM 1000 battles</button>
-        <p id="sim-error" class="sim-error hidden"></p>
-        <div id="result" class="result hidden"></div>
-      </aside>
-    </main>
-    <footer id="note">Pets are display-only (not simulated). Equipment, runes and mastery are not simulated — battles use base stats + real skill scripts.</footer>
-    <div id="picker" class="picker hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
-      <div class="picker-box">
-        <div class="picker-head">
-          <h3 id="picker-title">Select hero</h3>
-          <button id="picker-close" type="button" aria-label="Close">✕</button>
+      <aside class="sidebar" aria-label="Pick heroes and pets">
+        <div id="side-tabs" class="side-tabs" role="tablist" aria-label="Pick heroes or pets">
+          <button id="tab-heroes" class="side-tab active" type="button" role="tab" aria-selected="true" data-mode="hero">Heroes</button>
+          <button id="tab-pets" class="side-tab" type="button" role="tab" aria-selected="false" data-mode="pet">Pets</button>
         </div>
         <input id="picker-search" type="search" placeholder="Search hero by name or mst..." autocomplete="off" />
         <div id="picker-tribes" class="chips"></div>
         <div id="picker-list" class="pick-list"></div>
-      </div>
-    </div>
+        <div class="controls">
+          <label class="count-label">
+            Battles
+            <select id="sim-count">
+              <option value="500">500</option>
+              <option value="1000" selected>1000</option>
+              <option value="5000">5000</option>
+            </select>
+          </label>
+          <button id="sim-btn" type="button">SIM 1000 battles</button>
+          <p id="sim-error" class="sim-error hidden"></p>
+          <div id="result" class="result hidden"></div>
+        </div>
+      </aside>
+    </main>
+    <footer id="note">Pets are display-only (not simulated). Equipment, runes and mastery are not simulated — battles use base stats + real skill scripts.</footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -15,7 +15,7 @@ import {
   type HeroInfo,
   type PetInfo,
 } from "./data";
-import { openPicker } from "./picker";
+import { onSidebarPick, setMode } from "./picker";
 import "./style.css";
 
 interface SlotState {
@@ -47,6 +47,18 @@ const slots: [SlotState[], SlotState[]] = [
   Array.from({ length: HERO_SLOTS }, emptySlot),
 ];
 const pets: [PetInfo | null, PetInfo | null] = [null, null];
+const petLevels: [number, number] = [1, 1];
+
+// slot đang được sidebar gán vào (chiefchief style) — mặc định hero đầu của Ally
+type Selection = { team: 0 | 1; target: number | "pet" };
+let selected: Selection = { team: 0, target: 0 };
+
+function selectSlot(next: Selection): void {
+  const changed = selected.team !== next.team || selected.target !== next.target;
+  selected = next;
+  if (changed) renderAll();
+  setMode(next.target === "pet" ? "pet" : "hero");
+}
 
 const grids: [HTMLElement, HTMLElement] = [
   document.getElementById("slots-a") as HTMLElement,
@@ -145,20 +157,26 @@ function hexFace(imgUrl: string | null, hint: string, label: string): HTMLButton
 
 function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
   const s = slots[team][idx];
+  const isSelected = selected.team === team && selected.target === idx;
   const el = document.createElement("div");
-  el.className = "slot" + (s.mst != null ? " filled" : "");
+  el.className = "slot"
+    + (s.mst != null ? " filled" : "")
+    + (isSelected ? " slot-selected" : "");
   const entry = s.mst != null ? catalogByMst.get(s.mst) : undefined;
   const h = s.mst != null ? heroByMst.get(s.mst) : undefined;
 
   const top = document.createElement("div");
   top.className = "slot-top";
 
+  const selLabel = isSelected ? ", selected" : "";
   const hex = hexFace(
     entry ? heroPortraitUrl(entry) : null,
     "Add hero",
-    entry ? `${entry.name}, ${raceLabel(entry.race)} — position ${idx + 1}, tap to change`
-      : `Add hero — position ${idx + 1}`,
+    entry ? `${entry.name}, ${raceLabel(entry.race)} — position ${idx + 1}${selLabel}, tap to change`
+      : `Add hero — position ${idx + 1}${selLabel}`,
   );
+  hex.setAttribute("aria-pressed", String(isSelected));
+  hex.addEventListener("click", () => selectSlot({ team, target: idx }));
   if (entry) {
     hex.classList.add("filled");
     hex.style.setProperty("--tc", raceColor(entry.race));
@@ -184,17 +202,11 @@ function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
   posTag.textContent = `pos ${idx + 1}`;
 
   if (!entry || !h) {
-    hex.addEventListener("click", () => {
-      openPicker(team, { mode: "hero", idx, cb: (hero) => assignHero(team, idx, hero) });
-    });
     el.append(top, posTag);
     return el;
   }
 
   const hasScript = getHeroScript(h.mst, 1) !== null;
-  hex.addEventListener("click", () => {
-    openPicker(team, { mode: "hero", idx, cb: (nh) => assignHero(team, idx, nh) });
-  });
 
   const meta = document.createElement("div");
   meta.className = "slot-meta";
@@ -230,20 +242,22 @@ function renderHeroSlot(team: 0 | 1, idx: number): HTMLElement {
 
 function renderPetSlot(team: 0 | 1): HTMLElement {
   const pet = pets[team];
+  const isSelected = selected.team === team && selected.target === "pet";
   const el = document.createElement("div");
-  el.className = "slot pet-slot" + (pet ? " filled" : "");
+  el.className = "slot pet-slot"
+    + (pet ? " filled" : "")
+    + (isSelected ? " slot-selected" : "");
+  const selLabel = isSelected ? ", selected" : "";
 
   const hex = hexFace(
     pet ? petPortraitUrl(pet) : null,
     "Add pet",
-    pet ? `${pet.name}, pet — tap to change` : "Add pet",
+    pet ? `${pet.name}, pet${selLabel} — tap to change` : `Add pet${selLabel}`,
   );
   hex.classList.add("pet-hex");
   if (pet) hex.classList.add("filled");
-
-  hex.addEventListener("click", () => {
-    openPicker(team, { mode: "pet", cb: (p) => { pets[team] = p; renderAll(); } });
-  });
+  hex.setAttribute("aria-pressed", String(isSelected));
+  hex.addEventListener("click", () => selectSlot({ team, target: "pet" }));
 
   const clear = document.createElement("button");
   clear.type = "button";
@@ -273,6 +287,8 @@ function renderPetSlot(team: 0 | 1): HTMLElement {
     badge.title = "Engine does not simulate pets yet";
     badge.textContent = "not in sim";
     meta.append(name, badge);
+    // display-only — pet level không vào sim
+    meta.append(statInput("Lv", petLevels[team], (v) => { petLevels[team] = v; }));
   }
 
   el.append(top, meta);
@@ -310,6 +326,27 @@ function assignHero(team: 0 | 1, idx: number, h: HeroInfo): void {
   s.spd = h.spd;
   renderAll();
 }
+
+function assignPet(team: 0 | 1, p: PetInfo): void {
+  if (pets[team]?.id !== p.id) petLevels[team] = 1;
+  pets[team] = p;
+  renderAll();
+}
+
+onSidebarPick((pick) => {
+  if (pick.kind === "pet") {
+    assignPet(selected.team, pick.pet);
+    return;
+  }
+  let { team, target } = selected;
+  if (target === "pet") {
+    // tab Heroes mở trong khi pet slot đang chọn → rơi vào slot hero trống đầu tiên
+    const empty = slots[team].findIndex((s) => s.mst == null);
+    target = empty >= 0 ? empty : 0;
+    selected = { team, target };
+  }
+  assignHero(team, target, pick.hero);
+});
 
 // --- sim ---
 

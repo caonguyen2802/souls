@@ -1,5 +1,7 @@
-// picker.ts — modal chọn hero (chỉ hero epic trong catalog chiefchief, filter 6 race
-// theo catalog + search) hoặc pet (15 pets chiefchief). Tất cả label tiếng Anh.
+// picker.ts — sidebar luôn mở bên phải arena: chọn hero (chỉ hero epic trong catalog
+// chiefchief, filter 6 race theo catalog + search) hoặc pet (15 pets chiefchief).
+// Click row là gán thẳng vào slot đang selected qua callback onSidebarPick — không còn
+// modal. Tab hero/pet do slot click điều khiển (main.ts gọi setMode). Label tiếng Anh.
 
 import {
   HEROES,
@@ -15,27 +17,27 @@ import {
   type Race,
 } from "./data";
 
-type Team = 0 | 1;
+export type PickMode = "hero" | "pet";
 
-export type PickerRequest =
-  | { mode: "hero"; idx: number; cb: (h: HeroInfo) => void }
-  | { mode: "pet"; cb: (p: PetInfo) => void };
+export type SidebarPick =
+  | { kind: "hero"; hero: HeroInfo }
+  | { kind: "pet"; pet: PetInfo };
 
-let onPickHero: ((h: HeroInfo) => void) | null = null;
-let onPickPet: ((p: PetInfo) => void) | null = null;
-let mode: "hero" | "pet" = "hero";
+let mode: PickMode = "hero";
 let filter: "all" | Race = "all";
 let query = "";
-let lastFocused: HTMLElement | null = null;
+let onPick: ((pick: SidebarPick) => void) | null = null;
 
 // chỉ hero epic match được với catalog chiefchief — NPC/monster + hero thường bị ẩn hẳn
 const PICKABLE = HEROES.filter((h) => catalogByMst.has(h.mst));
 
-const overlay = document.getElementById("picker") as HTMLDivElement;
-const titleEl = document.getElementById("picker-title") as HTMLHeadingElement;
+const tabsEl = document.getElementById("side-tabs") as HTMLDivElement;
 const searchEl = document.getElementById("picker-search") as HTMLInputElement;
 const chipsEl = document.getElementById("picker-tribes") as HTMLDivElement;
 const listEl = document.getElementById("picker-list") as HTMLDivElement;
+
+const HERO_PLACEHOLDER = "Search hero by name or mst...";
+const PET_PLACEHOLDER = "Search pet by name...";
 
 function chip(label: string, value: "all" | Race, color?: string): HTMLButtonElement {
   const b = document.createElement("button");
@@ -62,6 +64,32 @@ function renderChips(): void {
   for (const c of Array.from(chipsEl.children)) {
     if ((c as HTMLElement).dataset.value === String(filter)) c.classList.add("active");
   }
+}
+
+function setTabUi(): void {
+  for (const el of Array.from(tabsEl.children)) {
+    const btn = el as HTMLButtonElement;
+    const active = btn.dataset.mode === mode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  }
+}
+
+export function setMode(next: PickMode): void {
+  if (mode !== next) {
+    mode = next;
+    filter = "all";
+    query = "";
+    searchEl.value = "";
+    searchEl.placeholder = next === "hero" ? HERO_PLACEHOLDER : PET_PLACEHOLDER;
+    renderChips();
+    renderList();
+  }
+  setTabUi();
+}
+
+export function onSidebarPick(cb: ((pick: SidebarPick) => void) | null): void {
+  onPick = cb;
 }
 
 function heroMatches(h: HeroInfo): boolean {
@@ -105,11 +133,7 @@ function renderList(): void {
       note.className = "pick-note";
       note.textContent = "not in sim";
       row.append(name, note);
-      row.addEventListener("click", () => {
-        const cb = onPickPet;
-        close();
-        cb?.(p);
-      });
+      row.addEventListener("click", () => onPick?.({ kind: "pet", pet: p }));
       listEl.append(row);
     }
     if (rows.length === 0) {
@@ -139,11 +163,7 @@ function renderList(): void {
     mst.className = "pick-mst";
     mst.textContent = String(h.mst);
     row.append(name, badge, mst);
-    row.addEventListener("click", () => {
-      const cb = onPickHero;
-      close();
-      cb?.(h);
-    });
+    row.addEventListener("click", () => onPick?.({ kind: "hero", hero: h }));
     listEl.append(row);
   }
   if (rows.length === 0) {
@@ -154,62 +174,16 @@ function renderList(): void {
   }
 }
 
-function close(): void {
-  overlay.classList.add("hidden");
-  onPickHero = null;
-  onPickPet = null;
-  const el = lastFocused;
-  lastFocused = null;
-  el?.focus();
-}
-
-// Tab wrap trong modal — không thoát focus ra background
-function trapTab(e: KeyboardEvent): void {
-  if (e.key !== "Tab") return;
-  const focusables = overlay.querySelectorAll<HTMLElement>(
-    'button, input, select, [tabindex]:not([tabindex="-1"])',
+for (const el of Array.from(tabsEl.children)) {
+  (el as HTMLElement).addEventListener("click", () =>
+    setMode(((el as HTMLElement).dataset.mode ?? "hero") as PickMode),
   );
-  if (focusables.length === 0) return;
-  const first = focusables[0];
-  const last = focusables[focusables.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
-    last.focus();
-    e.preventDefault();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    first.focus();
-    e.preventDefault();
-  }
 }
-
-export function openPicker(team: Team, req: PickerRequest): void {
-  mode = req.mode;
-  filter = "all";
-  query = "";
-  searchEl.value = "";
-  lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  searchEl.placeholder = req.mode === "hero" ? "Search hero by name or mst..." : "Search pet by name...";
-  if (req.mode === "hero") {
-    onPickHero = req.cb;
-    titleEl.textContent = `Select hero — ${team === 0 ? "Ally" : "Enemy"} · Slot ${req.idx + 1}`;
-  } else {
-    onPickPet = req.cb;
-    titleEl.textContent = `Select pet — ${team === 0 ? "Ally" : "Enemy"}`;
-  }
-  renderChips();
-  renderList();
-  overlay.classList.remove("hidden");
-  searchEl.focus();
-}
-
 searchEl.addEventListener("input", () => {
   query = searchEl.value.trim();
   renderList();
 });
-document.getElementById("picker-close")?.addEventListener("click", close);
-overlay.addEventListener("click", (e) => {
-  if (e.target === overlay) close();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !overlay.classList.contains("hidden")) close();
-});
-overlay.addEventListener("keydown", trapTab);
+
+setTabUi();
+renderChips();
+renderList();
