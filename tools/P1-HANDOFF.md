@@ -6,8 +6,20 @@ Dylib: `SoulsDamageV3` (log `[SoulsV3]`). Parser: `p1_parse.py`. Đích: `data/r
 1. Bundle CSV (như cũ): 25 file config trong `Data/Raw/{csv,lua}`
 2. **Runtime tables MỚI** (`rt-<TableName>`): bảng chỉ tồn tại trong memory game —
    BattlePet* (pet stats theo level), Mastery/HeroMastery, ExclusiveEquipment*, ItemEquipment*,
-   CharacterGradeUp, EngravingMaxLevel... Format JSONL mỗi dòng 1 row: `{"k1":..,"k2":..,"num":{...},"str":{...}}`.
+   CharacterGradeUp, EngravingMaxLevel, **AbyssCaveEnemyInfo/Stage/Chapter/ResultItemList/PrimalBeast**...
+   Format JSONL mỗi dòng 1 row: `{"k1":..,"k2":..,"num":{...},"str":{...}}`.
    Đợi DataMgr nạp xong mới dump (retry 3s × 40) — app phải mở đúng 3 phút.
+
+**Bản 4.8.0 + Abyss capture (30/12)** — RVA TypeInfo cập nhật 0x688A318; module `sd_aby.h`:
+poll `UD_abyss_info` mỗi 500ms (read-only), emit `ABY|key=val|...` khi state đào hang thay đổi
+(`*` = field vừa đổi). Chạy suốt phiên — vào Cave of Abyss đào nhiều lượt là log tự ghi.
+
+## Flow capture Abyss (làm cùng lần cài P1b)
+
+1. Sau khi app mở đủ 3 phút (P1 dump xong), vào **Cave of Abyss**
+2. Đào ~10–20 lượt: xen kẽ setup 1/2/3 đuốc, ghi lại lần nào gặp boss
+3. Log tự có `ABY|...` mỗi lần state đổi — kiểm: `grep -c "ABY|" /tmp/sd_full_p1c.log`
+4. Phân tích: `python3 /Users/NguyenCao/souls/tools/aby_parse.py /tmp/sd_full_p1c.log --out /tmp/aby.json`
 
 ## Flow 1 lần cài
 
