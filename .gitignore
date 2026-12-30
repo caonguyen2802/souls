@@ -11,3 +11,4 @@ app/dist/
 # hệ thống
 .DS_Store
 .gstack/
+out-46backup/

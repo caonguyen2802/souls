@@ -2,15 +2,15 @@
 """aby_parse.py — phân tích log capture Cave of Abyss từ dylib SOULS.
 
 Đọc các dòng `ABY|key=val|...` (snapshot state lượt đào, `*` = field thay đổi),
-dựng bảng per-dig và tìm dấu hiệu dự báo boss:
-- số step giữa 2 lần boss xuất hiện
+dựng bảng snapshot + tìm dấu hiệu dự báo boss:
+- encounter = edge abyss_boss_status 0→nonzero (snapshot re-emit không đếm lại)
+- khoảng cách giữa 2 encounter (số snapshot)
 - field nào thay đổi TRƯỚC khi boss_status bật
 
 Usage: python3 aby_parse.py <log...> [--out FILE]
 """
 import re
 import sys
-from datetime import datetime
 
 LINE = re.compile(r"\[SoulsV3\] ABY\|(.*)$")
 TS = re.compile(r"^(\S+ \d+ \d+:\d+:\d+)")
@@ -37,21 +37,26 @@ def parse_line(raw):
     return (ts.group(1) if ts else "?", fields)
 
 
-KEYS_ORDER = [
-    "abyss_cave_stage", "abyss_boss_status", "abyss_boss_type",
-    "abyss_cave_chapter", "abyss_cost_multiplier", "abyss_cave_is_chapter_up",
-    "abyss_init_size",
-]
-
-
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = []
     out_path = None
-    if "--out" in sys.argv:
-        out_path = sys.argv[sys.argv.index("--out") + 1]
+    i = 1
+    while i < len(sys.argv):
+        if sys.argv[i] == "--out":
+            if i + 1 >= len(sys.argv):
+                print("--out cần đường dẫn")
+                return 2
+            out_path = sys.argv[i + 1]
+            i += 2
+            continue
+        args.append(sys.argv[i])
+        i += 1
 
-    digs = []          # list of (ts, fields) — mỗi snapshot có ít nhất 1 field đổi
-    seen = {}          # key -> val cuối
+    # xây rows TRONG vòng parse: fallback val() chỉ nhìn giá trị ĐÃ thấy tại thời điểm đó
+    # (review F3 — dùng seen cuối file làm history bị tương lai ghi đè)
+    rows = []
+    seen = {}
+    prev_boss = False
     total_lines = 0
     for path in args:
         try:
@@ -66,67 +71,68 @@ def main():
                     continue
                 total_lines += 1
                 ts, fields = parsed
-                if any(c for _, c in fields.values()) or not seen:
-                    digs.append((ts, fields))
-                    for k, (v, _) in fields.items():
-                        seen[k] = v
+                if not (any(c for _, c in fields.values()) or not seen):
+                    continue
+                for k, (v, _) in fields.items():
+                    seen[k] = v
 
-    if not digs:
+                def val(k):
+                    fv = fields.get(k, (None, False))[0]
+                    return fv if fv is not None else seen.get(k, "?")
+
+                boss_st = val("abyss_boss_status")
+                boss_now = False
+                try:
+                    boss_now = float(boss_st) != 0
+                except (TypeError, ValueError):
+                    pass
+                rows.append({
+                    "dig": len(rows) + 1, "ts": ts,
+                    "stage": val("abyss_cave_stage"),
+                    "boss_st": boss_st,
+                    "boss_t": val("abyss_boss_type"),
+                    "mult": val("abyss_cost_multiplier"),
+                    "chap": val("abyss_cave_chapter"),
+                    "raw": fields,
+                    # boss dig = EDGE 0→nonzero (review F4 — snapshot re-emit boss_st=1
+                    # không phải encounter mới)
+                    "boss_edge": boss_now and not prev_boss,
+                })
+                prev_boss = boss_now
+
+    if not rows:
         print(f"Không có dòng ABY nào trong {len(args)} file (tổng {total_lines} dòng parse được).")
         return 1
 
-    # bảng per-dig
-    rows = []
-    for i, (ts, fields) in enumerate(digs, 1):
-        def val(k):
-            v = fields.get(k, (None, False))[0]
-            if v is None:
-                v = seen.get(k, "?")
-            return v
-        rows.append({
-            "dig": i, "ts": ts,
-            "stage": val("abyss_cave_stage"),
-            "boss_st": val("abyss_boss_status"),
-            "boss_t": val("abyss_boss_type"),
-            "mult": val("abyss_cost_multiplier"),
-            "chap": val("abyss_cave_chapter"),
-            "raw": fields,
-        })
-
-    # in bảng
     hdr = f"{'dig':>4} {'time':>12} {'stage':>6} {'boss_st':>7} {'boss_t':>6} {'mult':>5} {'chap':>4}  changed"
     print(hdr)
     print("-" * len(hdr))
-    boss_digs = []
-
-    def is_boss(v):
-        try:
-            return float(v) != 0
-        except (TypeError, ValueError):
-            return False
-
+    boss_edges = []
     for r in rows:
         changed = ",".join(k for k, (_, c) in r["raw"].items() if c)
-        if is_boss(r["boss_st"]):
-            boss_digs.append(r["dig"])
+        if r["boss_edge"]:
+            boss_edges.append(r)
         print(f"{r['dig']:>4} {r['ts']:>12} {r['stage']:>6} {r['boss_st']:>7} "
               f"{r['boss_t']:>6} {r['mult']:>5} {r['chap']:>4}  {changed}")
 
-    # khoảng cách boss: stage tại lúc boss bật vs boss trước
-    print(f"\nTổng digs có data: {len(rows)} | lượt có boss: {len(boss_digs)}")
-    stages = [r for r in rows if is_boss(r["boss_st"])]
-    for r in stages:
-        print(f"  boss bật tại dig {r['dig']}: stage={r['stage']} boss_t={r['boss_t']} mult={r['mult']}")
+    # encounters = edge 0→nonzero; khoảng cách = số dig giữa 2 encounter
+    print(f"\nTổng snapshots: {len(rows)} | encounters (edge 0→boss): {len(boss_edges)}")
+    for idx, r in enumerate(boss_edges):
+        prev = boss_edges[idx - 1] if idx else None
+        gap = r["dig"] - prev["dig"] if prev else None
+        gap_s = f" | cách encounter trước {gap} snapshot" if gap is not None else ""
+        print(f"  encounter tại dig {r['dig']}: stage={r['stage']} "
+              f"boss_t={r['boss_t']} mult={r['mult']}{gap_s}")
 
-    # field thay đổi trước boss: xét digs NGAY TRƯỚC mỗi boss-dig
-    print("\nDấu hiệu dự báo (field đổi ở digs liền trước boss):")
-    for bd in boss_digs:
-        prev = [r for r in rows if r["dig"] < bd][-3:]
-        for r in prev:
-            ch = [k for k, (_, c) in r["raw"].items() if c and k not in
+    # field thay đổi trước boss: xét snapshots liền trước mỗi encounter
+    print("\nDấu hiệu dự báo (field đổi ở snapshots liền trước encounter):")
+    for r in boss_edges:
+        prev = [q for q in rows if q["dig"] < r["dig"]][-3:]
+        for q in prev:
+            ch = [k for k, (_, c) in q["raw"].items() if c and k not in
                   ("abyss_cave_stage", "abyss_boss_status", "abyss_boss_type")]
             if ch:
-                print(f"  trước boss dig {bd}: dig {r['dig']} đổi {ch}")
+                print(f"  trước encounter dig {r['dig']}: dig {q['dig']} đổi {ch}")
 
     if out_path:
         import json
